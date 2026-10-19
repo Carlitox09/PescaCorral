@@ -1936,6 +1936,21 @@ exception when others then
     raise notice 'pg_cron no disponible (%). La app cubre la automatización desde el cliente.', sqlerrm;
 end $$;
 
+-- ----------------------------------------------------------------------------
+-- latido(): la consulta diaria de la tarea "Mantener activa la base de datos"
+-- (GitHub Actions). El plan gratuito pausa el proyecto si no hay actividad en
+-- la base durante 7 días, y una consulta rechazada no cuenta. Es la única
+-- función que se puede ejecutar sin sesión: no recibe parámetros y sólo
+-- devuelve si hay algún catamarán cargado, sin ningún dato.
+-- ----------------------------------------------------------------------------
+create or replace function public.latido()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$ select exists (select 1 from public.catamaran) $$;
+
 -- ============================================================================
 -- 9. PERMISOS DE EJECUCIÓN DE FUNCIONES
 --    PostgreSQL y Supabase dan EXECUTE a todos por defecto. Se quita y se da
@@ -1963,6 +1978,7 @@ grant execute on function
     public.rol_actual(),
     public.es_admin()
 to authenticated;
+grant execute on function public.latido() to anon;
 
 -- ============================================================================
 -- 10. FOTOS DE LOS CATAMARANES (Supabase Storage)

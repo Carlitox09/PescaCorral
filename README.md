@@ -81,7 +81,9 @@ PescaCorral/
     ├── schema.sql          # Esquema completo (tablas, funciones, vistas, RLS, pg_cron)
     ├── seed.sql            # Datos iniciales (especies, catamaranes y sus lugares)
     ├── verificar_base.sql  # Chequeo de sólo lectura: compara la base con schema.sql y revisa los datos
-    └── pruebas_seguridad.sql     # Pruebas de acceso con cada perfil (no deja datos)
+    ├── pruebas_seguridad.sql     # Pruebas de acceso con cada perfil (no deja datos)
+    └── migrations/
+        └── 018_latido.sql  # Para la base en uso: función latido() de la tarea diaria
 ```
 
 ---
@@ -268,7 +270,7 @@ Tras cada cambio en `service-worker.js` se incrementa la constante `VERSION` par
 
 ### Base de datos siempre activa
 
-El plan gratuito de Supabase pausa el proyecto después de siete días sin uso. La tarea `.github/workflows/mantener-activa.yml` (GitHub Actions) consulta la base todos los días a las 9:00 con la clave pública: la base responde "permission denied" sin entregar datos, lo que confirma que está en línea y cuenta como actividad. Si no responde, la tarea falla y GitHub avisa por correo. Se puede ejecutar a mano desde la pestaña **Actions** (*Mantener activa la base de datos → Run workflow*). GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin cambios: en ese caso se reactivan desde la misma pestaña.
+El plan gratuito de Supabase pausa el proyecto después de siete días sin uso. La tarea `.github/workflows/mantener-activa.yml` (GitHub Actions) consulta la base todos los días a las 9:00 con la clave pública y llama a `latido()`, la única función que se puede ejecutar sin sesión: no recibe datos y sólo devuelve verdadero o falso. Es una consulta real y exitosa, que Supabase cuenta como actividad (una consulta rechazada por falta de permisos no cuenta: con ella Supabase llegó a avisar que iba a pausar el proyecto). Si no responde, la tarea falla y GitHub avisa por correo. Se puede ejecutar a mano desde la pestaña **Actions** (*Mantener activa la base de datos → Run workflow*). GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin cambios: en ese caso se reactivan desde la misma pestaña.
 
 ---
 

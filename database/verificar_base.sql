@@ -29,7 +29,7 @@ esperado_funcion(n, args) as (values
     ('exigir_cuenta_activa', 0), ('generar_numero_permiso', 0), ('publicar_aviso', 4),
     ('generar_recordatorios', 1), ('generar_reporte_municipal', 2), ('handle_new_user', 0),
     ('proteger_perfil', 0), ('rol_actual', 0), ('set_updated_at', 0),
-    ('ubicacion_lugar', 2)),
+    ('ubicacion_lugar', 2), ('latido', 0)),
 -- Funciones que pueden ejecutar los usuarios con sesión (las demás son internas).
 esperado_funcion_api(n) as (values
     ('anular_reserva'), ('asignar_propietario'), ('registrar_push'), ('borrar_push'), ('avisar_pasajeros'), ('es_foto_propia'), ('lista_embarque'),
@@ -131,7 +131,9 @@ hallazgos(tipo, objeto, detalle) as (
         where n not in (select policyname from pg_policies where schemaname = 'storage' and tablename = 'objects')
 
     -- Privilegios de los roles de la API
-    union all select 'Función ejecutable sin sesión', n, 'revocar a anon y public' from real_funcion where anon
+    union all select 'Función ejecutable sin sesión', n, 'revocar a anon y public' from real_funcion where anon and n <> 'latido'
+    union all select 'Falta el latido sin sesión', 'latido', 'otorgar a anon (lo usa la tarea diaria que mantiene activa la base)'
+        where not exists (select 1 from real_funcion where n = 'latido' and anon)
     union all select 'Función interna expuesta', n, 'revocar a authenticated' from real_funcion
         where auth and n not in (select n from esperado_funcion_api)
     union all select 'Falta permiso de ejecución', n, 'otorgar a authenticated' from esperado_funcion_api
