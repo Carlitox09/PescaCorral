@@ -81,9 +81,7 @@ PescaCorral/
     ├── schema.sql          # Esquema completo (tablas, funciones, vistas, RLS, pg_cron)
     ├── seed.sql            # Datos iniciales (especies, catamaranes y sus lugares)
     ├── verificar_base.sql  # Chequeo de sólo lectura: compara la base con schema.sql y revisa los datos
-    ├── pruebas_seguridad.sql     # Pruebas de acceso con cada perfil (no deja datos)
-    └── migrations/
-        └── 018_latido.sql  # Para la base en uso: función latido() de la tarea diaria
+    └── pruebas_seguridad.sql     # Pruebas de acceso con cada perfil (no deja datos)
 ```
 
 ---
