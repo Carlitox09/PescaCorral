@@ -304,18 +304,28 @@ async function viewPresentacion(ctx) {
         </ul>
       </form>
     </div>
-    <div class="auth__foot"><button type="button" class="link" id="pre-salir">Salir del modo presentación</button></div>
+    <div class="auth__foot"><button type="button" class="link" id="pre-restablecer">Restablecer datos de ejemplo</button> · <button type="button" class="link" id="pre-salir">Salir del modo presentación</button></div>
   </main>`);
 
   const errBox = U.$("#pre-err");
   const btn = U.$("#pre-btn");
   const clave = U.$("#pre-pass");
+  // Aviso del enrutador (por ejemplo, la cuenta de ejemplo se desactivó desde Usuarios).
+  const previo = U.aviso();
+  if (previo) showErr(errBox, previo);
   U.$("#pre-user").focus();
   U.$("#pre-ver").addEventListener("change", (e) => { clave.type = e.target.checked ? "text" : "password"; });
   U.$("#pre-salir").addEventListener("click", () => D.salirPresentacion());
+  U.$("#pre-restablecer").addEventListener("click", async () => {
+    const ok = await U.confirmDialog({ title: "Restablecer datos de ejemplo", message: "Se borran las reservas, los permisos y los cambios hechos en la presentación, y vuelven los datos iniciales. ¿Continuar?", okLabel: "Restablecer" });
+    if (!ok) return;
+    try { await D.restablecerPresentacion(); errBox.classList.add("hide"); U.toast("Datos de ejemplo restablecidos", "ok"); }
+    catch (err) { U.toast(err.message, "err"); }
+  });
   U.$("#pre-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     errBox.classList.add("hide");
+    U.borrarAviso();
     btn.disabled = true; btn.textContent = "Ingresando…";
     try {
       await D.ingresarPresentacion({ usuario: U.$("#pre-user").value, clave: clave.value });

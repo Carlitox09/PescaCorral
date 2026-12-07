@@ -2115,12 +2115,24 @@ export function activarPresentacion() {
   return true;
 }
 
+/* Cuenta que se muestra en un perfil: la de ejemplo, aunque esté desactivada
+ * (así se ve qué pasa al desactivarla desde Usuarios); si cambió de tipo de
+ * cuenta, otra cuenta activa con ese perfil. */
+function cuentaPresentacion(rol) {
+  const conRol = (u) => u.rol === rol && u.perfil_completo;
+  return DB.usuarios.find((u) => u.email === PERSONAS_PRESENTACION[rol] && conRol(u))
+    || DB.usuarios.find((u) => conRol(u) && u.activo !== false) || null;
+}
+
 export async function ingresarPresentacion({ usuario, clave } = {}) {
   await ready();
   if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
   if (String(usuario || "").trim().toLowerCase() !== USUARIO_PRESENTACION || clave !== CLAVE_PRESENTACION)
     throw new Error("Usuario o contraseña incorrectos.");
-  return cambiarPerfilPresentacion("pescador");
+  // Entra como pescador; si esa cuenta está desactivada, con el primer perfil disponible.
+  const rol = Object.keys(PERSONAS_PRESENTACION).find((r) => { const u = cuentaPresentacion(r); return u && u.activo !== false; });
+  if (!rol) throw new Error("No hay cuentas de ejemplo activas. Restablecé los datos de ejemplo.");
+  return cambiarPerfilPresentacion(rol);
 }
 
 /** Muestra la aplicación como el perfil elegido, con su cuenta de ejemplo. No
@@ -2129,22 +2141,21 @@ export async function ingresarPresentacion({ usuario, clave } = {}) {
 export async function cambiarPerfilPresentacion(rol) {
   await ready();
   if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
-  const disponible = (u) => u.rol === rol && u.activo !== false && u.perfil_completo;
-  // Si la cuenta de ejemplo cambió (por ejemplo, desde Usuarios), se usa otra con ese perfil.
-  const u = DB.usuarios.find((x) => x.email === PERSONAS_PRESENTACION[rol] && disponible(x)) || DB.usuarios.find(disponible);
-  if (!u) throw new Error("No hay una cuenta de ejemplo activa con ese perfil. Restablecé los datos de ejemplo.");
+  const u = cuentaPresentacion(rol);
+  if (!u) throw new Error("No hay una cuenta de ejemplo con ese perfil. Restablecé los datos de ejemplo.");
   DB.session = { userId: u.id, metodo: ROLES_PERSONAL.includes(rol) ? "clave" : "google" };
   persist();
   return u;
 }
 
-/** Vuelve a los datos de ejemplo iniciales sin salir del perfil actual. */
-export async function restablecerPresentacion(rol) {
+/** Vuelve a los datos de ejemplo iniciales. Con un perfil, sigue en ese perfil;
+ *  sin él (desde la pantalla de ingreso), queda sin sesión. */
+export async function restablecerPresentacion(rol = null) {
   await ready();
   if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
   localStorage.removeItem(DEMO_KEY);
   DB = null; seedDemo();
-  return cambiarPerfilPresentacion(rol);
+  return rol ? cambiarPerfilPresentacion(rol) : null;
 }
 
 /** Sale del modo presentación: la pestaña vuelve a la aplicación real. */

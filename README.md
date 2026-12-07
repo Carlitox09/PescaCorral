@@ -257,7 +257,12 @@ Una barra superior cambia el perfil con un toque, cada uno con su cuenta de ejem
 | Municipio | Laura Gómez |
 | Administración | Sofía Díaz |
 
-El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
+Los datos son compartidos entre los perfiles, así que se ven los efectos cruzados:
+- la reserva del pescador aparece en la flota del dueño y en el panel municipal;
+- los avisos llegan a la campanita;
+- una cuenta desactivada desde Usuarios ya no puede entrar.
+
+El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. Los datos también se restablecen desde la pantalla de ingreso. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
 
 ### Fotos de ejemplo
 
