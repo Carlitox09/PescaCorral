@@ -298,7 +298,8 @@ a { color: inherit; text-decoration: none; }
 .auth__foot {
   text-align: center; padding: 16px; color: var(--muted); font-size: .9rem;
 }
-.auth__foot a { color: var(--granate-600); font-weight: 700; }
+.auth__foot a, .auth__foot .link { color: var(--granate-600); font-weight: 700; }
+.auth__foot .link { text-decoration: none; }
 .auth__demo {
   max-width: var(--shell-w); margin: 14px auto 0; padding: 12px 14px;
   background: var(--info-bg); color: var(--info-fg); border-radius: 14px;
@@ -849,6 +850,48 @@ details.salida[open] summary::after { content: "Ocultar"; }
 .admin__mobilebar { display: none; }
 
 /* ============================================================================
+ *  MODO PRESENTACIÓN (/Defensa): barra para cambiar de perfil, con la guarda.
+ *  Queda arriba de todo; las barras fijas de cada pantalla se corren debajo.
+ * ========================================================================== */
+/* El body crece con el contenido: si no, la barra deja de quedar fija al bajar más de una pantalla. */
+body.presentando { --pres-h: 48px; height: auto; min-height: 100%; }
+.presentacion {
+  position: sticky; top: 0; z-index: 50; height: var(--pres-h);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+  background: var(--negro); color: #fff; border-bottom: 3px solid var(--ocre-500);
+}
+.presentacion__marca { display: none; }
+.presentacion__perfiles { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: #ffffff14; }
+.presentacion__perfiles button {
+  flex: 1 1 auto; min-width: 0; min-height: 34px; padding: 0 6px; border-radius: 9px;
+  color: #F3E6DA; font-size: .8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background .15s, color .15s;
+}
+.presentacion__perfiles button:hover { background: #ffffff1f; color: #fff; }
+.presentacion__perfiles button[aria-pressed="true"] { background: var(--grad-cta); color: var(--negro); font-weight: 800; }
+.presentacion__opciones { flex: none; width: 40px; height: 40px; border-radius: 10px; color: #fff; display: grid; place-items: center; }
+.presentacion__opciones:hover { background: #ffffff1f; }
+@media (max-width: 360px) {
+  .presentacion { gap: 6px; padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left)); }
+  .presentacion__perfiles button { padding: 0 4px; font-size: .76rem; }
+  .presentacion__opciones { width: 36px; }
+}
+@media (min-width: 760px) {
+  .presentacion__marca {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+    font-size: .82rem; font-weight: 600; color: #EBD9C6; white-space: nowrap; overflow: hidden;
+  }
+  .presentacion__marca svg { flex: none; color: var(--ocre-400); }
+  .presentacion__marca span { overflow: hidden; text-overflow: ellipsis; }
+  .presentacion__marca b { color: #fff; }
+  .presentacion__perfiles { flex: 0 1 440px; }
+}
+body.presentando .topbar { top: var(--pres-h); }
+body.presentando .sidebar { top: var(--pres-h); height: calc(100dvh - var(--pres-h)); }
+body.presentando .app, body.presentando .shell, body.presentando .admin { min-height: calc(100dvh - var(--pres-h)); }
+
+/* ============================================================================
  *  RESPONSIVE
  * ========================================================================== */
 @media (max-width: 900px) {
@@ -905,7 +948,7 @@ details.salida[open] summary::after { content: "Ocultar"; }
 @media print {
   body { background: #fff; }
   .topbar, .bottomnav, .sidebar, .admin__mobilebar, .toast-root, .paybar,
-  .btn, .filters, .tabs, .hero__actions, .scrim, .share-grid, .offline-bar { display: none !important; }
+  .btn, .filters, .tabs, .hero__actions, .scrim, .share-grid, .offline-bar, .presentacion { display: none !important; }
   .embarque { border: none; }
   .doc, .exito { break-inside: avoid; }
   .shell, .admin__main { box-shadow: none; max-width: 100%; padding: 0; }

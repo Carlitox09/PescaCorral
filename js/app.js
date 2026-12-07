@@ -122,6 +122,8 @@ async function render() {
 
     const ctx = { session, params, go, rerender: render };
     await route.view(ctx);
+    // Modo presentación (/Defensa): barra para cambiar de perfil, sólo en las pantallas con sesión.
+    V.barraPresentacion(route.auth ? ctx : null);
     // Al ingresar, se ofrece instalar la app y activar los avisos en el teléfono.
     if (base === "home" && session) V.ofrecerAppYAvisos(ctx).catch((e) => console.warn(e));
   } catch (err) {
@@ -161,10 +163,12 @@ window.addEventListener("online", () => (D.usandoClienteSinConexion() ? location
 // Personal (usuario y contraseña): la sesión se cierra tras 30 minutos sin
 // actividad, para que no quede abierta en una computadora compartida del
 // municipio. La última actividad se comparte entre pestañas (localStorage).
+// No se aplica al modo presentación, que sólo muestra datos de ejemplo.
 const INACTIVIDAD_MS = 30 * 60 * 1000, ACTIVIDAD_KEY = "pescacorral.actividad";
 const registrarActividad = () => { try { localStorage.setItem(ACTIVIDAD_KEY, String(Date.now())); } catch {} };
 ["pointerdown", "keydown"].forEach((ev) => window.addEventListener(ev, registrarActividad, { passive: true }));
 async function controlarInactividad() {
+  if (D.PRESENTACION) return;
   let ultima = 0;
   try { ultima = Number(localStorage.getItem(ACTIVIDAD_KEY)) || 0; } catch {}
   if (!ultima) { registrarActividad(); return; }

@@ -198,6 +198,7 @@ export async function viewLogin(ctx) {
  * Se llega desde /Municipio y /Admin. Usuario y contraseña asignados por la
  * administración; no hay registro abierto. */
 export async function viewAcceso(ctx) {
+  if (ctx.params.tipo === "defensa") return viewPresentacion(ctx);
   const tipo = ctx.params.tipo === "admin" ? "admin" : "municipio";
   const demo = D.MODE === "demo";
   const titulo = tipo === "admin" ? "Acceso de administración" : "Acceso municipal";
@@ -255,6 +256,153 @@ export async function viewAcceso(ctx) {
       ctx.go(`/acceso/${tipo}?u=${encodeURIComponent(U.$("#acc-user").value.trim())}`);
     }
   });
+}
+
+/* ---- Modo presentación: #/acceso/defensa (se llega desde /Defensa) ----
+ * Para mostrar todos los perfiles en la defensa del TFG con los datos de
+ * ejemplo de este navegador, sin usar la base real. */
+async function viewPresentacion(ctx) {
+  if (!D.PRESENTACION) {
+    // La pestaña pasa al modo presentación: se recarga con los datos de ejemplo.
+    if (D.activarPresentacion()) return;
+    U.mount(`<main class="auth">
+      <div class="auth__head">
+        <span class="logo">${U.logoMark(52)}</span>
+        <h1>PescaCorral</h1>
+        <p>Modo presentación</p>
+      </div>
+      <div class="auth__card-wrap">
+        <div class="auth__card">
+          <h2>Modo presentación</h2>
+          <p class="sub">Este navegador no permite guardar datos de la pestaña, y el modo presentación los necesita. Probá con otro navegador o fuera de la ventana privada.</p>
+          <a class="btn btn--primary btn--block" href="#/login">Ir al ingreso</a>
+        </div>
+      </div>
+    </main>`);
+    return;
+  }
+  U.mount(`<main class="auth">
+    <div class="auth__head">
+      <span class="logo">${U.logoMark(52)}</span>
+      <h1>PescaCorral</h1>
+      <p>Modo presentación · ${U.esc(CFG.LUGAR || "Dique Cabra Corral")}</p>
+    </div>
+    <div class="auth__card-wrap">
+      <form class="auth__card" id="pre-form" novalidate>
+        <h2>Modo presentación</h2>
+        <p class="sub">Recorré PescaCorral con los datos de ejemplo de este navegador y cambiá de perfil cuando quieras. No se usa la base de datos real.</p>
+        <div class="field"><label for="pre-user">Usuario</label>
+          <input class="input" id="pre-user" autocomplete="username" autocapitalize="none" spellcheck="false"/></div>
+        <div class="field"><label for="pre-pass">Contraseña</label>
+          <input class="input" id="pre-pass" type="password" autocomplete="current-password"/>
+          <label class="field__hint" style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="pre-ver"/> Mostrar contraseña</label></div>
+        <div class="field__error hide" id="pre-err" role="alert"></div>
+        <button class="btn btn--primary btn--block btn--lg mt-8" type="submit" id="pre-btn">Ingresar</button>
+        <ul class="auth__points">
+          <li>${U.icon("users", { size: 16 })}<span>Pescador, dueño de catamarán, municipio y administración: elegís el perfil desde la barra superior.</span></li>
+          <li>${U.icon("refresh", { size: 16 })}<span>Los datos de ejemplo se pueden restablecer en cualquier momento.</span></li>
+        </ul>
+      </form>
+    </div>
+    <div class="auth__foot"><button type="button" class="link" id="pre-salir">Salir del modo presentación</button></div>
+  </main>`);
+
+  const errBox = U.$("#pre-err");
+  const btn = U.$("#pre-btn");
+  const clave = U.$("#pre-pass");
+  U.$("#pre-user").focus();
+  U.$("#pre-ver").addEventListener("change", (e) => { clave.type = e.target.checked ? "text" : "password"; });
+  U.$("#pre-salir").addEventListener("click", () => D.salirPresentacion());
+  U.$("#pre-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errBox.classList.add("hide");
+    btn.disabled = true; btn.textContent = "Ingresando…";
+    try {
+      await D.ingresarPresentacion({ usuario: U.$("#pre-user").value, clave: clave.value });
+      ctx.go("/home");
+    } catch (err) {
+      showErr(errBox, err.message);
+      btn.disabled = false; btn.textContent = "Ingresar";
+      clave.focus(); clave.select();
+    }
+  });
+}
+
+/* Barra del modo presentación: cambia de perfil con un toque. Vive fuera de
+ * #app, así no se borra al montar cada pantalla; app.js la actualiza después de
+ * cada pantalla con sesión y la quita en las de ingreso. */
+const PERFILES_PRESENTACION = [["pescador", "Pescador"], ["dueno", "Dueño"], ["admin_municipal", "Municipio"], ["admin_sistema", "Admin"]];
+let ctxPresentacion = null;
+export function barraPresentacion(ctx) {
+  let bar = document.getElementById("presentacion");
+  const p = ctx?.session?.profile;
+  if (!D.PRESENTACION || !p) {
+    bar?.remove();
+    document.body.classList.remove("presentando");
+    ctxPresentacion = null;
+    return;
+  }
+  ctxPresentacion = ctx;
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "presentacion";
+    bar.className = "presentacion";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Modo presentación");
+    bar.addEventListener("click", (e) => {
+      const perfil = e.target.closest("[data-perfil]");
+      if (perfil) cambiarPerfil(perfil.dataset.perfil);
+      else if (e.target.closest("[data-pres-opciones]")) opcionesPresentacion();
+    });
+    document.body.prepend(bar);
+  }
+  const nombre = `${p.nombre || ""} ${p.apellido || ""}`.trim();
+  bar.innerHTML = `
+    <span class="presentacion__marca">${U.icon("users", { size: 18 })}<span>Modo presentación · datos de ejemplo${nombre ? ` · <b>${U.esc(nombre)}</b>` : ""}</span></span>
+    <div class="presentacion__perfiles" role="group" aria-label="Ver la aplicación como">
+      ${PERFILES_PRESENTACION.map(([rol, label]) =>
+        `<button type="button" data-perfil="${rol}" aria-pressed="${p.rol === rol}" title="${U.esc(U.rolLabel(rol))}">${label}</button>`).join("")}
+    </div>
+    <button type="button" class="presentacion__opciones" data-pres-opciones aria-label="Opciones del modo presentación">${U.icon("menu", { size: 20 })}</button>`;
+  document.body.classList.add("presentando");
+}
+
+const inicioDelPerfil = (rol) => (isAdmin(rol) ? "/admin" : "/home");
+async function cambiarPerfil(rol) {
+  try {
+    await D.cambiarPerfilPresentacion(rol);
+    ctxPresentacion?.go(inicioDelPerfil(rol));
+  } catch (err) { U.toast(err.message, "err"); }
+}
+
+function opcionesPresentacion() {
+  const p = ctxPresentacion?.session?.profile;
+  if (!p) return;
+  const m = U.modal({
+    title: "Modo presentación",
+    body: `<p style="color:var(--text-2)">Estás viendo PescaCorral con los datos de ejemplo guardados en este navegador. No se usa la base de datos real ni ninguna cuenta real.</p>
+      <p class="muted mt-12" style="font-size:.88rem">Perfil actual: <b>${U.esc(U.rolLabel(p.rol))}</b> · ${U.esc(`${p.nombre || ""} ${p.apellido || ""}`.trim())} (cuenta de ejemplo).</p>
+      <div class="stack mt-16">
+        <button type="button" class="btn btn--soft btn--block" data-pres-restablecer>${U.icon("refresh", { size: 18 })} Restablecer datos de ejemplo</button>
+        <button type="button" class="btn btn--primary btn--block" data-pres-salir>${U.icon("logout", { size: 18 })} Salir del modo presentación</button>
+      </div>`,
+  });
+  U.$("[data-pres-restablecer]", m.root).addEventListener("click", () => { m.close(); restablecerPresentacion(p.rol); });
+  U.$("[data-pres-salir]", m.root).addEventListener("click", () => D.salirPresentacion());
+}
+
+async function restablecerPresentacion(rol) {
+  const ok = await U.confirmDialog({
+    title: "Restablecer datos de ejemplo",
+    message: "Se borran las reservas, los permisos y los cambios hechos en la presentación, y vuelven los datos iniciales. ¿Continuar?",
+    okLabel: "Restablecer",
+  });
+  if (!ok) return;
+  try {
+    await D.restablecerPresentacion(rol);
+    U.toast("Datos de ejemplo restablecidos", "ok");
+    ctxPresentacion?.go(inicioDelPerfil(rol));
+  } catch (err) { U.toast(err.message, "err"); }
 }
 
 /* Cierre de sesión: vuelve a la pantalla de ingreso que corresponde. */

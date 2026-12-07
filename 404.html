@@ -8,7 +8,8 @@
   <script>
     /* GitHub Pages sirve esta página ante cualquier dirección inexistente.
      * /municipio y /admin (en cualquier combinación de mayúsculas) llevan al
-     * acceso del personal; el resto, al inicio de la aplicación. */
+     * acceso del personal, /defensa al modo presentación y el resto, al inicio
+     * de la aplicación. */
     (function () {
       var partes = location.pathname.split("/").filter(Boolean);
       var base = "/" + (partes.length ? partes[0] + "/" : "");
@@ -16,6 +17,7 @@
       var destino = base;
       if (resto === "municipio") destino = base + "#/acceso/municipio";
       else if (resto === "admin") destino = base + "#/acceso/admin";
+      else if (resto === "defensa") destino = base + "#/acceso/defensa";
       location.replace(destino);
     })();
   </script>

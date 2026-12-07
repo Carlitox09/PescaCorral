@@ -11,7 +11,7 @@
  *   - Llamadas a Supabase (/auth, /rest, /realtime): siempre a la red (no se cachean).
  *  Además recibe los avisos al teléfono (Web Push) y abre la aplicación al tocarlos.
  * ========================================================================== */
-const VERSION = "pescacorral-v1.19.0";
+const VERSION = "pescacorral-v1.20.0";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -32,6 +32,7 @@ const APP_SHELL = [
   "./icons/favicon-32.png",
   "./Municipio/",
   "./Admin/",
+  "./Defensa/",
 ];
 
 self.addEventListener("install", (event) => {

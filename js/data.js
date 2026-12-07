@@ -10,7 +10,15 @@
 
 const CFG = (typeof window !== "undefined" && window.PESCACORRAL_CONFIG) || {};
 const HAS_SUPABASE = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
-export const MODE = HAS_SUPABASE ? "supabase" : "demo";
+
+/* MODO PRESENTACIÓN (/Defensa): la aplicación publicada funciona con los datos
+ * de ejemplo de este navegador (modo demo) y una barra permite cambiar de perfil.
+ * No consulta Supabase. Dura mientras la pestaña esté abierta (sessionStorage). */
+const PRESENTACION_KEY = "pescacorral.presentacion";
+export const PRESENTACION = (() => {
+  try { return sessionStorage.getItem(PRESENTACION_KEY) === "1"; } catch { return false; }
+})();
+export const MODE = HAS_SUPABASE && !PRESENTACION ? "supabase" : "demo";
 
 const DEMO_KEY = "pescacorral.demo.v1";
 const ACCESO_KEY = "pescacorral.acceso";   // último acceso del personal (municipio | admin)
@@ -637,14 +645,22 @@ export async function signInPersonal({ usuario, clave, tipo } = {}) {
   return true;
 }
 
-/* Recuerda por qué puerta ingresó el personal, para volver a ella al salir. */
-function recordarAcceso(tipo) { try { localStorage.setItem(ACCESO_KEY, tipo); } catch { /* sin almacenamiento */ } }
-function olvidarAcceso() { try { localStorage.removeItem(ACCESO_KEY); } catch { /* sin almacenamiento */ } }
+/* Recuerda por qué puerta ingresó el personal, para volver a ella al salir. En el
+ * modo presentación no se toca: es la de la aplicación real en este navegador. */
+function recordarAcceso(tipo) {
+  if (PRESENTACION) return;
+  try { localStorage.setItem(ACCESO_KEY, tipo); } catch { /* sin almacenamiento */ }
+}
+function olvidarAcceso() {
+  if (PRESENTACION) return;
+  try { localStorage.removeItem(ACCESO_KEY); } catch { /* sin almacenamiento */ }
+}
 function ultimoAcceso() {
   try { const t = localStorage.getItem(ACCESO_KEY); return ROL_POR_ACCESO[t] ? t : null; } catch { return null; }
 }
 /** Pantalla de ingreso que corresponde: la del personal si fue la última usada. */
 export function rutaIngreso() {
+  if (PRESENTACION) return "/acceso/defensa";
   const t = ultimoAcceso();
   return t ? `/acceso/${t}` : "/login";
 }
@@ -2072,4 +2088,70 @@ export async function resetDemo() {
   if (MODE !== "demo") return;
   localStorage.removeItem(DEMO_KEY);
   DB = null; seedDemo(); emitAuth();
+}
+
+/* ============================================================================
+ *  MODO PRESENTACIÓN (/Defensa): muestra todos los perfiles en la defensa del
+ *  TFG con los datos de ejemplo de este navegador. Este usuario y esta
+ *  contraseña no dan acceso a la base real ni a ninguna cuenta real (como las
+ *  claves de la demostración).
+ * ========================================================================== */
+const USUARIO_PRESENTACION = "cromero";
+const CLAVE_PRESENTACION = "CROMERO";
+// Cuenta de ejemplo que se muestra en cada perfil: son las que tienen datos.
+const PERSONAS_PRESENTACION = {
+  pescador: "pescador@demo.com", dueno: "dueno@demo.com",
+  admin_municipal: "municipio@demo.com", admin_sistema: "admin@demo.com",
+};
+
+/** Pasa esta pestaña al modo presentación y recarga. Devuelve false si el
+ *  navegador no deja guardar el indicador (así no se recarga en bucle). */
+export function activarPresentacion() {
+  try {
+    sessionStorage.setItem(PRESENTACION_KEY, "1");
+    if (sessionStorage.getItem(PRESENTACION_KEY) !== "1") return false;
+  } catch { return false; }
+  location.reload();
+  return true;
+}
+
+export async function ingresarPresentacion({ usuario, clave } = {}) {
+  await ready();
+  if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
+  if (String(usuario || "").trim().toLowerCase() !== USUARIO_PRESENTACION || clave !== CLAVE_PRESENTACION)
+    throw new Error("Usuario o contraseña incorrectos.");
+  return cambiarPerfilPresentacion("pescador");
+}
+
+/** Muestra la aplicación como el perfil elegido, con su cuenta de ejemplo. No
+ *  avisa el cambio de sesión: quien llama navega al inicio de ese perfil, así se
+ *  redibuja una sola vez y sin pasar por pantallas que el perfil no puede ver. */
+export async function cambiarPerfilPresentacion(rol) {
+  await ready();
+  if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
+  const disponible = (u) => u.rol === rol && u.activo !== false && u.perfil_completo;
+  // Si la cuenta de ejemplo cambió (por ejemplo, desde Usuarios), se usa otra con ese perfil.
+  const u = DB.usuarios.find((x) => x.email === PERSONAS_PRESENTACION[rol] && disponible(x)) || DB.usuarios.find(disponible);
+  if (!u) throw new Error("No hay una cuenta de ejemplo activa con ese perfil. Restablecé los datos de ejemplo.");
+  DB.session = { userId: u.id, metodo: ROLES_PERSONAL.includes(rol) ? "clave" : "google" };
+  persist();
+  return u;
+}
+
+/** Vuelve a los datos de ejemplo iniciales sin salir del perfil actual. */
+export async function restablecerPresentacion(rol) {
+  await ready();
+  if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
+  localStorage.removeItem(DEMO_KEY);
+  DB = null; seedDemo();
+  return cambiarPerfilPresentacion(rol);
+}
+
+/** Sale del modo presentación: la pestaña vuelve a la aplicación real. */
+export async function salirPresentacion() {
+  await ready();
+  if (DB) { DB.session = null; persist(); }
+  try { sessionStorage.removeItem(PRESENTACION_KEY); } catch { /* sin almacenamiento */ }
+  location.replace(location.pathname + "#/home");
+  location.reload();
 }

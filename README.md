@@ -56,9 +56,10 @@ PescaCorral/
 ├── .github/workflows/
 │   └── mantener-activa.yml # Tarea diaria que consulta la base para que Supabase no la pause
 ├── index.html              # Punto de entrada
-├── 404.html                # Redirige /municipio y /admin en cualquier combinación de mayúsculas
+├── 404.html                # Redirige /municipio, /admin y /defensa en cualquier combinación de mayúsculas
 ├── Municipio/index.html    # /Municipio: acceso del personal municipal (#/acceso/municipio)
 ├── Admin/index.html        # /Admin: acceso del administrador del sistema (#/acceso/admin)
+├── Defensa/index.html      # /Defensa: modo presentación con datos de ejemplo (#/acceso/defensa)
 ├── manifest.webmanifest    # Configuración de la PWA
 ├── service-worker.js       # Caché offline del app shell y avisos al teléfono (push)
 ├── config.js               # Credenciales de Supabase (anon key), clave pública de los avisos y datos del municipio
@@ -242,6 +243,21 @@ En modo demo, **Continuar con Google** abre un selector con las cuentas del púb
 | `admin` / `Admin.2026` | Administrador del sistema | `/Admin` |
 
 Desde **Perfil → Reiniciar datos de demo** se restauran los datos iniciales.
+
+### Modo presentación
+
+`https://carlitox09.github.io/PescaCorral/Defensa` abre la aplicación publicada en modo demo, con los datos de ejemplo guardados en el navegador. No consulta Supabase ni da acceso a ninguna cuenta real. Se ingresa con el usuario `cromero` y la contraseña `CROMERO`.
+
+Una barra superior cambia el perfil con un toque, cada uno con su cuenta de ejemplo:
+
+| Perfil | Cuenta de ejemplo |
+| --- | --- |
+| Pescador | Carlos Romero |
+| Dueño | Juan Pérez |
+| Municipio | Laura Gómez |
+| Administración | Sofía Díaz |
+
+El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
 
 ### Fotos de ejemplo
 
