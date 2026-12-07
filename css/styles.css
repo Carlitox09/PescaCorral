@@ -872,6 +872,19 @@ body.presentando { --pres-h: 48px; height: auto; min-height: 100%; }
 .presentacion__perfiles button[aria-pressed="true"] { background: var(--grad-cta); color: var(--negro); font-weight: 800; }
 .presentacion__opciones { flex: none; width: 40px; height: 40px; border-radius: 10px; color: #fff; display: grid; place-items: center; }
 .presentacion__opciones:hover { background: #ffffff1f; }
+.presentacion__grupo { flex: 1; min-width: 0; display: flex; gap: 4px; }
+/* Introducción (Introduccion/): antes de los perfiles. En pantallas angostas, "Intro" o sólo el ícono. */
+.presentacion__intro {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; min-width: 36px; padding: 0 10px;
+  border-radius: 9px; border: 1px solid #E2A84A70; color: var(--ocre-400); font-size: .8rem; font-weight: 800; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.presentacion__intro:hover { background: #ffffff1f; color: #fff; }
+.presentacion__intro svg { flex: none; }
+.presentacion__intro .pi-corto { display: none; }
+@media (max-width: 759px) { .presentacion__intro .pi-largo { display: none; } }
+@media (min-width: 521px) and (max-width: 759px) { .presentacion__intro .pi-corto { display: inline; } }
+@media (max-width: 520px) { .presentacion__intro { padding: 0 8px; } }
 @media (max-width: 360px) {
   .presentacion { gap: 6px; padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left)); }
   .presentacion__perfiles button { padding: 0 4px; font-size: .76rem; }
@@ -885,7 +898,7 @@ body.presentando { --pres-h: 48px; height: auto; min-height: 100%; }
   .presentacion__marca svg { flex: none; color: var(--ocre-400); }
   .presentacion__marca span { overflow: hidden; text-overflow: ellipsis; }
   .presentacion__marca b { color: #fff; }
-  .presentacion__perfiles { flex: 0 1 440px; }
+  .presentacion__perfiles { flex: 0 1 580px; }
 }
 body.presentando .topbar { top: var(--pres-h); }
 body.presentando .sidebar { top: var(--pres-h); height: calc(100dvh - var(--pres-h)); }

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Sólo código y datos propios (como la aplicación). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3B0D14" />
+  <title>PescaCorral · Introducción</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png" />
+  <link rel="stylesheet" href="intro.css" />
+</head>
+<body>
+  <!-- Logo e íconos (los mismos de la aplicación) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lm-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A12A3A" /><stop offset="1" stop-color="#5E1422" /></linearGradient>
+      <linearGradient id="lm-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8AA8" /><stop offset="1" stop-color="#175A73" /></linearGradient>
+      <clipPath id="lm-clip"><rect x="2" y="2" width="60" height="60" rx="15" /></clipPath>
+      <symbol id="logo-mark" viewBox="0 0 64 64">
+        <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lm-cielo)" />
+        <g clip-path="url(#lm-clip)">
+          <circle cx="46" cy="18" r="6.5" fill="#F4C46A" />
+          <path d="M2 40 L14 25 L22 32 L32 20 L44 33 L52 27 L62 34 L62 46 L2 46 Z" fill="#CF8A2E" />
+          <path d="M2 44 L11 37 L21 42 L31 36 L41 42 L51 37 L62 42 L62 47 L2 47 Z" fill="#A9552B" />
+          <rect x="2" y="45" width="60" height="17" fill="url(#lm-agua)" />
+          <rect x="2" y="39.5" width="60" height="3.6" fill="#FFF6EA" />
+          <rect x="10.5" y="42" width="2.8" height="10" fill="#FFF6EA" />
+          <rect x="22.5" y="42" width="2.8" height="10" fill="#FFF6EA" />
+          <rect x="34.5" y="42" width="2.8" height="10" fill="#FFF6EA" />
+          <rect x="46.5" y="42" width="2.8" height="10" fill="#FFF6EA" />
+          <path d="M7 56h9M27 58.5h10M45 56h9" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.4A6.5 6.5 0 0 1 21.5 21"/></symbol>
+      <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 14h18l-2.2 5.2a2 2 0 0 1-1.84 1.3H7.04a2 2 0 0 1-1.84-1.3L3 14Z"/><path d="M5 14V8h8l4 6M9 8V4h2"/></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4Z"/><path d="M13 7v10"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></symbol>
+      <symbol id="i-steering" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3"/><path d="M12 3.5v6.2M12 14.3v6.2M3.5 12h6.2M14.3 12h6.2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-bar-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+      <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2.5 12c2.6-4.6 8.4-6.5 13.2-3.2L20.5 6v12l-4.8-2.8C10.9 18.5 5.1 16.6 2.5 12Z"/><circle cx="8" cy="11" r=".9"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4.2-2.5M14.5 9.6A10 10 0 0 1 19 12M2 8.5a15 15 0 0 1 4.6-3M10.6 4.6A15 15 0 0 1 22 8.5"/><circle cx="12" cy="19" r=".8"/></symbol>
+      <symbol id="i-credit-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V21a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/><path d="M14 2.5V8h5M8.5 13h7M8.5 17h7"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-4.8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-4.6A8.5 8.5 0 1 1 20.5 12Z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="deck">
+    <div class="lienzo" id="lienzo">
+
+      <!-- 1 · Portada -->
+      <section class="slide slide--oscura portada" data-titulo="Portada">
+        <div class="portada__marca a">
+          <svg class="portada__logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
+          <span class="portada__nombre">PescaCorral</span>
+        </div>
+        <p class="kicker a" style="--d:200ms;margin-top:26px">Trabajo Final de Grado · Prototipado Tecnológico</p>
+        <h1 class="portada__titulo a" style="--d:350ms">Sistema móvil para la gestión de reservas de pesca deportiva, permisos municipales y conservación ambiental en el Dique Cabra Corral</h1>
+        <div class="portada__linea a a-izq" style="--d:550ms"></div>
+        <p class="portada__autor a" style="--d:650ms">Carlos Agustín Romero</p>
+        <p class="portada__datos a" style="--d:750ms">Licenciatura en Informática · Universidad Siglo 21 · Salta, 2026</p>
+      </section>
+
+      <!-- 2 · El Cabra Corral en dimensión -->
+      <section class="slide" data-titulo="El Dique Cabra Corral, en dimensión">
+        <p class="kicker a">El lugar</p>
+        <h2 class="titulo a" style="--d:100ms">El Dique Cabra Corral, en dimensión</h2>
+        <div class="cuerpo" style="margin-top:6px">
+          <div class="mapa a a-aparecer" style="--d:200ms">
+            <svg viewBox="0 0 650 560" role="img" aria-labelledby="mapa-titulo">
+              <title id="mapa-titulo">Contornos del Dique Cabra Corral y del Dique San Roque a la misma escala: el Cabra Corral es mucho más grande.</title>
+              <g transform="translate(14,12)">
+                <path id="lago-cc" class="lago lago--cc" style="--d:300ms" d=""></path>
+              </g>
+              <text class="mapa__rotulo" x="200" y="64">Cabra Corral</text>
+              <text class="mapa__sub" x="200" y="86">Salta</text>
+              <g class="mapa__rotulo-sr">
+                <text class="mapa__rotulo" x="470" y="126">San Roque</text>
+                <text class="mapa__sub" x="470" y="148">Córdoba</text>
+              </g>
+              <g transform="translate(470,160)">
+                <g id="sr-mueve"><path id="lago-sr" class="lago lago--sr" style="--d:900ms" d=""></path></g>
+              </g>
+              <g class="mapa__escala" transform="translate(430,520)">
+                <rect width="200" height="7" rx="2" fill="#1D1517"></rect>
+                <rect width="100" height="7" rx="2" fill="#D2912F"></rect>
+                <text x="0" y="-10">0</text><text x="88" y="-10">5</text><text x="168" y="-10">10 km</text>
+              </g>
+              <text id="mapa-aviso" style="display:none" x="20" y="300" class="mapa__sub">No se pudo cargar el mapa.</text>
+            </svg>
+          </div>
+          <div class="col cifras">
+            <div class="cifra cifra--cc a" style="--d:600ms">
+              <span class="cifra__valor"><span data-contar="110">110</span><small>km²</small></span>
+              <span class="cifra__texto">Dique Cabra Corral (Salta), a su cota máxima</span>
+            </div>
+            <div class="cifra cifra--sr a" style="--d:1100ms">
+              <span class="cifra__valor"><span data-contar="15">15</span><small>km²</small></span>
+              <span class="cifra__texto">Dique San Roque (Córdoba)</span>
+            </div>
+            <div class="veces" data-paso="1">
+              <b>Unas 7 veces más grande</b>
+              <span>El segundo embalse más grande del país (Gobierno de la Provincia de Salta, 2020).</span>
+            </div>
+          </div>
+        </div>
+        <p class="fuente">Contornos a la misma escala: © colaboradores de OpenStreetMap (ODbL); muestran la costa mapeada, más baja que la cota máxima. Superficies: Núñez (2021), Cabra Corral a la cota de 1.037 m; Rodríguez et al. (2000), San Roque, 1.501 ha.</p>
+      </section>
+
+      <!-- 3 · La pesca deportiva -->
+      <section class="slide" data-titulo="La pesca deportiva en el dique">
+        <p class="kicker a">La actividad</p>
+        <h2 class="titulo a" style="--d:100ms">La pesca deportiva en el dique</h2>
+        <div class="cuerpo">
+          <div class="col">
+            <ul class="lista">
+              <li class="a" style="--d:250ms">Se practica desde la inauguración del embalse, en <b>1972</b> (Barrera, 2023).</li>
+              <li class="a" style="--d:400ms">Los <b>catamaranes</b> se sumaron como servicio turístico, junto con guías particulares y clubes de pesca.</li>
+              <li class="a" style="--d:550ms">Especies habilitadas en el Cabra Corral (Res. 567/2026):</li>
+            </ul>
+            <div class="especies a" style="--d:700ms;margin-left:34px;margin-top:12px">
+              <span class="especie"><svg class="ic"><use href="#i-fish"/></svg>Pejerrey</span>
+              <span class="especie"><svg class="ic"><use href="#i-fish"/></svg>Bagre blanco</span>
+              <span class="especie"><svg class="ic"><use href="#i-fish"/></svg>Bocacha</span>
+              <span class="especie"><svg class="ic"><use href="#i-fish"/></svg>Mojarras</span>
+            </div>
+          </div>
+          <div class="fotos a a-zoom" style="--d:300ms">
+            <img src="../img/demo/catamaran-blanco.jpg" alt="Catamarán en el Dique Cabra Corral" />
+            <img src="../img/demo/muelle-conea.jpg" alt="Muelle con catamaranes en el Dique Cabra Corral" />
+          </div>
+        </div>
+        <p class="fuente">Fotos: José Luis Fernández, Wikimedia Commons (CC BY 3.0).</p>
+      </section>
+
+      <!-- 4 · Quiénes participan -->
+      <section class="slide" data-titulo="Quiénes participan">
+        <p class="kicker a">Los actores</p>
+        <h2 class="titulo a" style="--d:100ms">Quiénes participan</h2>
+        <div class="tarjetas centrar">
+          <div class="tarjeta a" style="--d:250ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-user"/></svg></div>
+            <h3>Pescadores y turistas</h3><p>La demanda principal del servicio: consultan disponibilidad, reservan lugares y solicitan permisos de pesca.</p></div>
+          <div class="tarjeta tarjeta--ocre a" style="--d:400ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-boat"/></svg></div>
+            <h3>Propietarios de embarcaciones</h3><p>Ofrecen sus catamaranes como medio de transporte y práctica de pesca, y administran sus reservas.</p></div>
+          <div class="tarjeta tarjeta--agua a" style="--d:550ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <h3>Municipio de Coronel Moldes</h3><p>Interesado en el control de la actividad pesquera y de la fauna.</p></div>
+          <div class="tarjeta tarjeta--verde a" style="--d:700ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-fish"/></svg></div>
+            <h3>La fauna del dique</h3><p>El fin último del proceso: su preservación.</p></div>
+        </div>
+        <p class="fuente">Fuente: relevamiento estructural y funcional, y proceso de negocio de la tesis.</p>
+      </section>
+
+      <!-- 5 · Cómo se hace hoy -->
+      <section class="slide" data-titulo="Cómo se hace hoy">
+        <p class="kicker a">Sin el sistema</p>
+        <h2 class="titulo a" style="--d:100ms">Cómo se hace hoy</h2>
+        <div class="hoy centrar">
+          <div class="tarjeta a" style="--d:250ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-calendar"/></svg></div>
+            <h3>Reservas</h3><p>Por llamadas, mensajes o en el puerto, con cada propietario.</p><p>Cada dueño lleva su propia lista.</p></div>
+          <div class="tarjeta tarjeta--ocre a" style="--d:450ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-ticket"/></svg></div>
+            <h3>Permisos</h3><p>En papel, en locales habilitados.</p><p>Media hora o más de espera, según los entrevistados.</p></div>
+          <div class="tarjeta tarjeta--agua a" style="--d:650ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-bar-chart"/></svg></div>
+            <h3>Control</h3><p>Ocupación y permisos sin integración tecnológica.</p><p>Sin datos consolidados de la actividad.</p></div>
+        </div>
+        <p class="fuente">Fuente: introducción y relevamiento de la tesis.</p>
+      </section>
+
+      <!-- 6 · Problemas actuales -->
+      <section class="slide" data-titulo="Problemas actuales">
+        <p class="kicker a">El problema</p>
+        <h2 class="titulo a" style="--d:100ms">Problemas actuales</h2>
+        <div class="problemas centrar">
+          <div class="problema" data-paso="1"><div class="tarjeta__ic"><svg class="ic"><use href="#i-user"/></svg></div>
+            <div><h3>Pescadores</h3><p>No saben con certeza si hay lugar disponible y pierden tiempo en trámites.</p></div></div>
+          <div class="problema" data-paso="2"><div class="tarjeta__ic"><svg class="ic"><use href="#i-boat"/></svg></div>
+            <div><h3>Propietarios de embarcaciones</h3><p>Desorganización y riesgo de sobreventa, porque cada uno maneja su lista aparte.</p></div></div>
+          <div class="problema" data-paso="3"><div class="tarjeta__ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <div><h3>Municipio de Coronel Moldes</h3><p>Poco control sobre cuántos permisos se emiten y sin datos consolidados de la actividad.</p></div></div>
+          <div class="problema" data-paso="4"><div class="tarjeta__ic"><svg class="ic"><use href="#i-fish"/></svg></div>
+            <div><h3>Fauna</h3><p>Sin trazabilidad, aumenta el riesgo de sobreexplotación y no se puede medir la presión pesquera.</p></div></div>
+        </div>
+        <p class="fuente">Fuente: introducción de la tesis.</p>
+      </section>
+
+      <!-- 7 · Lo que dijeron los entrevistados -->
+      <section class="slide" data-titulo="Lo que dijeron los entrevistados">
+        <p class="kicker a">Relevamiento empírico</p>
+        <h2 class="titulo a" style="--d:100ms">Lo que dijeron los entrevistados</h2>
+        <div class="muestra a" style="--d:200ms">
+          <span><svg class="ic"><use href="#i-calendar"/></svg>8 entrevistas · junio de 2026</span>
+          <span><svg class="ic"><use href="#i-user"/></svg>5 pescadores</span>
+          <span><svg class="ic"><use href="#i-boat"/></svg>2 propietarios</span>
+          <span><svg class="ic"><use href="#i-shield"/></svg>1 representante municipal</span>
+        </div>
+        <div class="cuerpo" style="margin-top:26px">
+          <div class="col barras">
+            <div class="a" style="--d:300ms"><div class="barra__cab"><span>Interés en una aplicación móvil centralizada</span><b>8 de 8</b></div><div class="barra barra--ocre"><i style="--v:100%;--d:400ms"></i></div></div>
+            <div class="a" style="--d:400ms"><div class="barra__cab"><span>Dificultad para conocer la disponibilidad real</span><b>7 de 8</b></div><div class="barra"><i style="--v:87.5%;--d:500ms"></i></div></div>
+            <div class="a" style="--d:500ms"><div class="barra__cab"><span>Falta de estadísticas accesibles</span><b>7 de 8</b></div><div class="barra"><i style="--v:87.5%;--d:600ms"></i></div></div>
+            <div class="a" style="--d:600ms"><div class="barra__cab"><span>Demoras en la obtención de permisos</span><b>6 de 8</b></div><div class="barra"><i style="--v:75%;--d:700ms"></i></div></div>
+            <div class="a" style="--d:700ms"><div class="barra__cab"><span>Riesgo de errores o sobreventa en reservas</span><b>6 de 8</b></div><div class="barra"><i style="--v:75%;--d:800ms"></i></div></div>
+          </div>
+          <div class="col" style="flex:0 0 430px;justify-content:center">
+            <blockquote class="cita" data-paso="1">Uno llama y no sabe si hay lugar, cada dueño te dice distinto y al final no sabés si vas a poder salir.»<small>Pescador entrevistado, junio de 2026</small></blockquote>
+          </div>
+        </div>
+        <p class="fuente">Fuente: Tabla 2 de la tesis. Muestra cualitativa, no estadísticamente representativa.</p>
+      </section>
+
+      <!-- 8 · Qué existe hoy -->
+      <section class="slide" data-titulo="Qué existe hoy">
+        <p class="kicker a">Antecedentes</p>
+        <h2 class="titulo a" style="--d:100ms">Qué existe hoy</h2>
+        <div class="centrar">
+        <div class="tarjetas tarjetas--3" style="margin-top:0">
+          <div class="antecedente a" style="--d:250ms"><div class="tarjeta__ic" style="margin:0"><svg class="ic"><use href="#i-search"/></svg></div>
+            <div><h3>FishingBooker</h3><p>Plataforma de reservas de salidas de pesca (fishingbooker.com).</p></div></div>
+          <div class="antecedente a" style="--d:400ms"><div class="tarjeta__ic" style="margin:0"><svg class="ic"><use href="#i-ticket"/></svg></div>
+            <div><h3>Fish|Hunt FL</h3><p>Aplicación estatal de licencias de pesca de Florida (myfwc.com).</p></div></div>
+          <div class="antecedente a" style="--d:550ms"><div class="tarjeta__ic" style="margin:0"><svg class="ic"><use href="#i-file-text"/></svg></div>
+            <div><h3>Licencia en línea de Salta</h3><p>La licencia provincial de pesca deportiva (Secretaría de Ambiente y Desarrollo Sustentable de Salta, 2026).</p></div></div>
+        </div>
+        <div class="vacio" data-paso="1"><svg class="ic"><use href="#i-alert"/></svg>
+          <span>En el Cabra Corral no se encontró un sistema que integre reservas, permisos y control ambiental en una sola herramienta.</span></div>
+        </div>
+        <p class="fuente">Fuente: antecedentes de la tesis.</p>
+      </section>
+
+      <!-- 9 · Objetivo -->
+      <section class="slide" data-titulo="Objetivo">
+        <p class="kicker a">Qué se propuso</p>
+        <h2 class="titulo a" style="--d:100ms">Objetivo</h2>
+        <p class="objetivo-general a" style="--d:250ms"><b>Mejorar la gestión de la actividad pesquera deportiva</b> desarrollada en el Dique Cabra Corral mediante la digitalización de los procesos de reserva de catamaranes y emisión de permisos de pesca, fortaleciendo la capacidad de control del Municipio de Coronel Moldes y generando información relevante para la preservación de la fauna y el uso sostenible de los recursos naturales.</p>
+        <div class="objetivos">
+          <div class="objetivo" data-paso="1"><div class="tarjeta__ic"><svg class="ic"><use href="#i-calendar"/></svg></div><b>Optimizar el proceso de reserva</b><span>Una herramienta digital organizada y transparente, con información clara.</span></div>
+          <div class="objetivo" data-paso="2"><div class="tarjeta__ic"><svg class="ic"><use href="#i-shield"/></svg></div><b>Fortalecer el control institucional</b><span>Permisos digitales y registro centralizado de la actividad.</span></div>
+          <div class="objetivo" data-paso="3"><div class="tarjeta__ic"><svg class="ic"><use href="#i-bar-chart"/></svg></div><b>Generar información confiable</b><span>Reportes automáticos de ocupación y permisos emitidos.</span></div>
+          <div class="objetivo" data-paso="4"><div class="tarjeta__ic"><svg class="ic"><use href="#i-fish"/></svg></div><b>Aportar indicadores ambientales</b><span>Estimar la presión de la actividad pesquera.</span></div>
+          <div class="objetivo" data-paso="5"><div class="tarjeta__ic"><svg class="ic"><use href="#i-check"/></svg></div><b>Validar la viabilidad</b><span>Escenarios simulados de uso, con alta demanda.</span></div>
+        </div>
+        <p class="fuente">Fuente: objetivos general y específicos de la tesis.</p>
+      </section>
+
+      <!-- 10 · La propuesta -->
+      <section class="slide" data-titulo="La propuesta: PescaCorral">
+        <p class="kicker a">La propuesta</p>
+        <h2 class="titulo a" style="--d:100ms">PescaCorral</h2>
+        <div class="centrar">
+        <p class="propuesta a" style="--d:250ms;margin-top:0">Una <b>aplicación móvil y web</b> que centraliza reservas y permisos, permite consultar la disponibilidad actualizada, emitir permisos digitales y generar reportes automáticos para el municipio.</p>
+        <div class="funciones">
+          <div class="funcion a" style="--d:400ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-boat"/></svg></div>Reserva de lugares sobre el plano del catamarán</div>
+          <div class="funcion a" style="--d:480ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-ticket"/></svg></div>Permisos digitales por especie, con QR</div>
+          <div class="funcion a" style="--d:560ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-credit-card"/></svg></div>Pago con tarjeta, Mercado Pago o efectivo</div>
+          <div class="funcion a" style="--d:640ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-steering"/></svg></div>Mi flota: salidas, embarque y finanzas</div>
+          <div class="funcion a" style="--d:720ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-bar-chart"/></svg></div>Panel municipal y reportes automáticos</div>
+          <div class="funcion a" style="--d:800ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-fish"/></svg></div>Alertas de presión pesquera por especie</div>
+          <div class="funcion a" style="--d:880ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-bell"/></svg></div>Avisos en la aplicación y en el teléfono</div>
+          <div class="funcion a" style="--d:960ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-wifi-off"/></svg></div>Reservas y permisos sin conexión</div>
+        </div>
+        </div>
+        <p class="fuente">Fuente: introducción y alcance del prototipo de la tesis.</p>
+      </section>
+
+      <!-- 11 · Cómo funciona -->
+      <section class="slide" data-titulo="Cómo funciona">
+        <p class="kicker a">El proceso</p>
+        <h2 class="titulo a" style="--d:100ms">Cómo funciona</h2>
+        <div class="flujo centrar">
+          <div class="nodo a" style="--d:250ms"><span class="nodo__n">1</span><div class="tarjeta__ic"><svg class="ic"><use href="#i-user"/></svg></div>
+            <h3>Pescador o turista</h3><p>Elige fecha, turno y lugares en el plano, carga a sus acompañantes, elige el permiso de cada uno y paga.</p></div>
+          <div class="nodo" data-paso="1"><span class="nodo__n">2</span><div class="tarjeta__ic"><svg class="ic"><use href="#i-ticket"/></svg></div>
+            <h3>PescaCorral</h3><p>Registra la reserva, emite un permiso digital con QR por pasajero y envía la confirmación y los recordatorios.</p></div>
+          <div class="nodo" data-paso="2"><span class="nodo__n">3</span><div class="tarjeta__ic"><svg class="ic"><use href="#i-boat"/></svg></div>
+            <h3>Dueño de catamarán</h3><p>Ve la ocupación de cada salida, avisa a sus pasajeros y obtiene la lista de embarque.</p></div>
+          <div class="nodo" data-paso="3"><span class="nodo__n">4</span><div class="tarjeta__ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <h3>Municipio de Coronel Moldes</h3><p>Recibe los reportes, controla la actividad y monitorea la presión pesquera sobre la fauna.</p></div>
+        </div>
+        <p class="fuente">Fuente: proceso de negocio genérico de la tesis (Figura 1).</p>
+      </section>
+
+      <!-- 12 · Cómo está construido -->
+      <section class="slide" data-titulo="Cómo está construido">
+        <p class="kicker a">La solución técnica</p>
+        <h2 class="titulo a" style="--d:100ms">Cómo está construido</h2>
+        <div class="cuerpo" style="align-items:center">
+          <div class="arq">
+            <div class="arq__fila a" style="--d:250ms">
+              <div class="caja caja--app"><h3><svg class="ic"><use href="#i-grid"/></svg>Aplicación web progresiva</h3><p>HTML, CSS y JavaScript. Se instala en el teléfono y consulta sin conexión.</p></div>
+              <div class="caja caja--pages"><h3>GitHub Pages</h3><p>Publicación del sitio.</p></div>
+            </div>
+            <div class="flecha-v a" style="--d:400ms"><svg class="ic"><use href="#i-down"/></svg></div>
+            <div class="caja caja--supa a" style="--d:500ms"><h3><svg class="ic"><use href="#i-shield"/></svg>Supabase</h3>
+              <div class="chips"><span>PostgreSQL con seguridad por fila (RLS)</span><span>Ingreso con Google</span><span>Storage (fotos)</span><span>Avisos al teléfono</span></div></div>
+          </div>
+          <div class="datos">
+            <div class="dato a" style="--d:650ms"><span class="dato__valor">6</span><p><b>Scrum:</b> 6 sprints y 15 historias de usuario.</p></div>
+            <div class="dato a" style="--d:800ms"><span class="dato__valor" data-contar="161">161</span><p><b>Pruebas de seguridad.</b> En la primera ejecución fallaban 24 de 70 casos; se corrigieron y hoy pasan los 161.</p></div>
+            <div class="dato a" style="--d:950ms"><span class="dato__valor">$ 0</span><p><b>Costo:</b> hoy funciona sin costo; en producción, unos $ 39.200 por mes (Tabla 32).</p></div>
+          </div>
+        </div>
+        <p class="fuente">Fuente: arquitectura, seguridad, metodología y costos de la tesis.</p>
+      </section>
+
+      <!-- 13 · Veamos el sistema -->
+      <section class="slide slide--oscura" data-titulo="Veamos el sistema">
+        <p class="kicker a">Demostración</p>
+        <h2 class="titulo a" style="--d:100ms">Veamos el sistema</h2>
+        <div class="perfiles centrar">
+          <a class="perfil a" style="--d:250ms" href="../#/presentacion/pescador" data-perfil="pescador"><div class="tarjeta__ic"><svg class="ic"><use href="#i-user"/></svg></div>
+            <b>Pescador</b><span>Reserva sobre el plano, pago y permiso digital con QR.</span><span class="perfil__ir">Abrir →</span></a>
+          <a class="perfil a" style="--d:380ms" href="../#/presentacion/dueno" data-perfil="dueno"><div class="tarjeta__ic"><svg class="ic"><use href="#i-boat"/></svg></div>
+            <b>Dueño de catamarán</b><span>Mi flota: salidas, avisos, lista de embarque y finanzas.</span><span class="perfil__ir">Abrir →</span></a>
+          <a class="perfil a" style="--d:510ms" href="../#/presentacion/admin_municipal" data-perfil="admin_municipal"><div class="tarjeta__ic"><svg class="ic"><use href="#i-bar-chart"/></svg></div>
+            <b>Municipio</b><span>Panel, reportes, avisos, especies y alertas de fauna.</span><span class="perfil__ir">Abrir →</span></a>
+          <a class="perfil a" style="--d:640ms" href="../#/presentacion/admin_sistema" data-perfil="admin_sistema"><div class="tarjeta__ic"><svg class="ic"><use href="#i-key"/></svg></div>
+            <b>Administración</b><span>Usuarios, cuentas del personal y catamaranes.</span><span class="perfil__ir">Abrir →</span></a>
+        </div>
+        <p class="fuente">Modo presentación con datos de ejemplo: la misma aplicación publicada, sin la base real.</p>
+      </section>
+
+      <!-- 14 · Conclusiones -->
+      <section class="slide" data-titulo="Conclusiones">
+        <p class="kicker a">Cierre</p>
+        <h2 class="titulo a" style="--d:100ms">Conclusiones</h2>
+        <div class="centrar">
+        <div class="tarjetas tarjetas--3 niveles" style="margin-top:0">
+          <div class="tarjeta tarjeta--verde a" style="--d:250ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-check"/></svg></div>
+            <h3>Implementado</h3><p>Registro e ingreso, flota del dueño, reservas con acompañantes, permisos digitales por especie, pagos con comprobante, reportes, monitoreo de fauna, avisos, alta del personal y consulta sin conexión.</p></div>
+          <div class="tarjeta tarjeta--agua a" style="--d:400ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <h3>Validado</h3><p>Navegación, lógica de reserva y emisión de permisos, y reportes con datos de prueba; controles de acceso verificados con las pruebas de seguridad.</p></div>
+          <div class="tarjeta tarjeta--ocre a" style="--d:550ms"><div class="tarjeta__ic"><svg class="ic"><use href="#i-trending-up"/></svg></div>
+            <h3>Beneficios esperados</h3><p>Mejor experiencia de los usuarios, más control institucional del municipio y aporte a la conservación de la fauna, todavía no comprobados en uso real.</p></div>
+        </div>
+        <div class="adopcion a" style="--d:700ms"><svg class="ic"><use href="#i-flag"/></svg>
+          <span>Si el municipio lo adopta: capacitar a propietarios y personal municipal, y pruebas piloto en fines de semana de alta demanda.</span></div>
+        </div>
+        <p class="fuente">Fuente: conclusiones de la tesis.</p>
+      </section>
+
+      <!-- 15 · Limitaciones y próximos pasos -->
+      <section class="slide" data-titulo="Limitaciones y próximos pasos">
+        <p class="kicker a">Cierre</p>
+        <h2 class="titulo a" style="--d:100ms">Limitaciones y próximos pasos</h2>
+        <div class="dos centrar">
+          <div class="a" style="--d:250ms">
+            <h3><svg class="ic"><use href="#i-alert"/></svg>Limitaciones</h3>
+            <ul class="lista">
+              <li>Validado en escenarios simulados, no en operación real.</li>
+              <li>Muestra cualitativa de 8 entrevistados.</li>
+              <li>Sin integración con organismos provinciales o nacionales ni estudios biológicos de la fauna.</li>
+            </ul>
+          </div>
+          <div class="a" style="--d:450ms">
+            <h3><svg class="ic"><use href="#i-trending-up"/></svg>Próximos pasos</h3>
+            <ul class="lista">
+              <li>Implementación real y validación con más usuarios.</li>
+              <li>Pasarela de pago real y lector de QR para los inspectores.</li>
+              <li>Articulación con organismos provinciales y más indicadores ambientales.</li>
+              <li>Llevarlo a otros municipios y destinos de pesca.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="fuente">Fuente: conclusiones de la tesis.</p>
+      </section>
+
+      <!-- 16 · Gracias -->
+      <section class="slide slide--oscura gracias" data-titulo="Gracias">
+        <svg class="portada__logo a" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
+        <h2 class="gracias__titulo a" style="--d:150ms">¡Gracias!</h2>
+        <p class="gracias__sub a" style="--d:300ms">Preguntas</p>
+        <div class="gracias__qr a" style="--d:450ms">
+          <div class="qr" id="qr"></div>
+          <div><b>Probalo en tu teléfono</b>
+            <span id="qr-url">carlitox09.github.io/PescaCorral/Defensa</span>
+            <span>Usuario <code>cromero</code> · contraseña <code>CROMERO</code><br />Datos de ejemplo, sin la base real.</span></div>
+        </div>
+      </section>
+
+      <!-- 17 · Respaldo: el permiso y la licencia provincial -->
+      <section class="slide" data-titulo="Respaldo: el permiso y la licencia provincial">
+        <span class="respaldo">Respaldo</span>
+        <p class="kicker a">Encuadre normativo</p>
+        <h2 class="titulo a" style="--d:100ms">El permiso de PescaCorral y la licencia provincial</h2>
+        <ul class="lista centrar">
+          <li class="a" style="--d:250ms">La licencia de pesca deportiva la emite la <b>Provincia</b> (Secretaría de Ambiente y Desarrollo Sustentable): hay licencias anuales y un permiso diario.</li>
+          <li class="a" style="--d:400ms">Los municipios, mediante convenio con la Provincia, pueden venderla; no regulan la actividad.</li>
+          <li class="a" style="--d:550ms">El permiso de PescaCorral <b>no reemplaza</b> la licencia provincial: es complementario y registra qué especies elige cada pasajero para su salida.</li>
+          <li class="a" style="--d:700ms">Para emitirlo en forma oficial haría falta un <b>convenio</b> entre el municipio y la Provincia.</li>
+          <li class="a" style="--d:850ms">Al reservar, cada pasajero registra su licencia («Ya tengo permiso») o compra el permiso digital por especie.</li>
+        </ul>
+        <p class="fuente">Fuente: marco teórico de la tesis (Secretaría de Ambiente y Desarrollo Sustentable de Salta, 2026).</p>
+      </section>
+
+    </div>
+    <p class="sr-only" id="anuncio" aria-live="polite"></p>
+  </main>
+
+  <nav class="controles" aria-label="Controles de la presentación">
+    <button type="button" id="btn-anterior" aria-label="Anterior"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
+    <span class="contador" id="contador" aria-hidden="true">1 / 17</span>
+    <button type="button" id="btn-siguiente" aria-label="Siguiente"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
+    <button type="button" id="btn-completa" aria-label="Pantalla completa (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
+    <a class="ir" href="../#/home" data-ir-sistema>Ir al sistema <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </nav>
+  <div class="progreso" id="progreso"><span></span></div>
+
+  <script src="../vendor/qrcode.min.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>

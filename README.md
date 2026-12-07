@@ -60,6 +60,7 @@ PescaCorral/
 ├── Municipio/index.html    # /Municipio: acceso del personal municipal (#/acceso/municipio)
 ├── Admin/index.html        # /Admin: acceso del administrador del sistema (#/acceso/admin)
 ├── Defensa/index.html      # /Defensa: modo presentación con datos de ejemplo (#/acceso/defensa)
+├── Introduccion/           # /Introduccion: diapositivas de la introducción de la defensa (index.html, intro.css, intro.js, lagos.json)
 ├── manifest.webmanifest    # Configuración de la PWA
 ├── service-worker.js       # Caché offline del app shell y avisos al teléfono (push)
 ├── config.js               # Credenciales de Supabase (anon key), clave pública de los avisos y datos del municipio
@@ -263,6 +264,23 @@ Los datos son compartidos entre los perfiles, así que se ven los efectos cruzad
 - una cuenta desactivada desde Usuarios ya no puede entrar.
 
 El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. Los datos también se restablecen desde la pantalla de ingreso. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
+
+### Introducción de la defensa
+
+El botón **Introducción** de la barra, antes de Pescador, abre `Introduccion/`: 17 diapositivas en un lienzo de 16:9 que se adapta a la pantalla.
+- **Contenido:** el tamaño del Cabra Corral comparado con el del San Roque, la actividad, los actores, los problemas, el relevamiento, el objetivo, la propuesta, cómo funciona y cómo está construido.
+- **Demo:** la diapositiva "Veamos el sistema" abre la app como cada perfil.
+- **Cierre:** después de la demo vienen las conclusiones y "Gracias", con un QR. Al final hay una diapositiva de respaldo.
+
+Manejo:
+- **Avanzar:** →, espacio, Enter o AvPág (también con un presentador inalámbrico).
+- **Retroceder:** ←, RePág o Retroceso.
+- **Otras teclas:** Inicio y Fin van a la primera y a la última; F pone pantalla completa.
+- **Pasos:** algunos elementos aparecen de a uno, con cada avance.
+- **Dirección:** el número de diapositiva queda en la dirección (`#5`). Al volver de la demo, la introducción sigue donde se dejó.
+- **PDF:** al imprimirla se puede guardar en PDF, una diapositiva por página.
+
+Los textos están en `Introduccion/index.html`, uno por diapositiva (`<section class="slide">`), y se editan ahí. Los contornos de los dos lagos (`lagos.json`) son de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL) y están a la misma escala (1 unidad = 50 m).
 
 ### Fotos de ejemplo
 

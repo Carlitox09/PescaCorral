@@ -369,15 +369,33 @@ export function barraPresentacion(ctx) {
   const nombre = `${p.nombre || ""} ${p.apellido || ""}`.trim();
   bar.innerHTML = `
     <span class="presentacion__marca">${U.icon("users", { size: 18 })}<span>Modo presentación · datos de ejemplo${nombre ? ` · <b>${U.esc(nombre)}</b>` : ""}</span></span>
-    <div class="presentacion__perfiles" role="group" aria-label="Ver la aplicación como">
-      ${PERFILES_PRESENTACION.map(([rol, label]) =>
-        `<button type="button" data-perfil="${rol}" aria-pressed="${p.rol === rol}" title="${U.esc(U.rolLabel(rol))}">${label}</button>`).join("")}
+    <div class="presentacion__perfiles">
+      <a class="presentacion__intro" href="Introduccion/" aria-label="Introducción">${U.icon("monitor", { size: 16 })}<span class="pi-largo">Introducción</span><span class="pi-corto" aria-hidden="true">Intro</span></a>
+      <div class="presentacion__grupo" role="group" aria-label="Ver la aplicación como">
+        ${PERFILES_PRESENTACION.map(([rol, label]) =>
+          `<button type="button" data-perfil="${rol}" aria-pressed="${p.rol === rol}" title="${U.esc(U.rolLabel(rol))}">${label}</button>`).join("")}
+      </div>
     </div>
     <button type="button" class="presentacion__opciones" data-pres-opciones aria-label="Opciones del modo presentación">${U.icon("menu", { size: 20 })}</button>`;
   document.body.classList.add("presentando");
 }
 
 const inicioDelPerfil = (rol) => (isAdmin(rol) ? "/admin" : "/home");
+
+/* #/presentacion/<rol>: la diapositiva "Veamos el sistema" de la introducción
+ * (Introduccion/) abre la aplicación como el perfil elegido. */
+export async function viewIrPerfil(ctx) {
+  const rol = PERFILES_PRESENTACION.some(([r]) => r === ctx.params.rol) ? ctx.params.rol : null;
+  if (!D.PRESENTACION || !rol) { ctx.go("/home"); return; }
+  try {
+    await D.cambiarPerfilPresentacion(rol);
+    ctx.go(inicioDelPerfil(rol));
+  } catch (err) {
+    U.toast(err.message, "err");
+    ctx.go(inicioDelPerfil(ctx.session.profile.rol));
+  }
+}
+
 async function cambiarPerfil(rol) {
   try {
     await D.cambiarPerfilPresentacion(rol);

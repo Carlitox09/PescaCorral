@@ -30,6 +30,7 @@ const ROUTES = {
   avisos:      { view: V.viewAvisos,      auth: true, roles: ["admin_municipal", "admin_sistema"] },
   especies:    { view: V.viewEspecies,    auth: true, roles: ["admin_municipal", "admin_sistema"] },
   personal:    { view: V.viewPersonal,    auth: true, roles: ["admin_sistema"] },
+  presentacion:{ view: V.viewIrPerfil,    auth: true },   // modo presentación: #/presentacion/<rol> (desde Introduccion/)
 };
 
 /* ------------------------------- Parsing --------------------------------- */
@@ -42,6 +43,7 @@ function parseHash() {
   new URLSearchParams(qs).forEach((v, k) => (params[k] = v));
   if (base === "reserva" || base === "permiso" || base === "comprobante") params.id = segs[1] || "";
   if (base === "acceso") params.tipo = segs[1] || "municipio";
+  if (base === "presentacion") params.rol = segs[1] || "";
   return { base, params };
 }
 

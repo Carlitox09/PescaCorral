@@ -107,6 +107,7 @@ const ICONS = {
   key:         '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
   fish:        '<path d="M2.5 12c2.6-4.6 8.4-6.5 13.2-3.2L20.5 6v12l-4.8-2.8C10.9 18.5 5.1 16.6 2.5 12Z"/><circle cx="8" cy="11" r=".9"/>',
   "wifi-off":  '<path d="M3 3l18 18M8.5 15.5a5 5 0 0 1 7 0M5 12a10 10 0 0 1 4.2-2.5M14.5 9.6A10 10 0 0 1 19 12M2 8.5a15 15 0 0 1 4.6-3M10.6 4.6A15 15 0 0 1 22 8.5"/><circle cx="12" cy="19" r=".8"/>',
+  monitor:     '<rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3.5M8 20.5h8"/>',
 };
 
 /** Devuelve el markup de un ícono. `name` debe existir en ICONS. */
