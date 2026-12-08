@@ -267,8 +267,8 @@ El botón de opciones de la barra restablece los datos de ejemplo o sale del mod
 
 ### Introducción de la defensa
 
-El botón **Introducción** de la barra, antes de Pescador, abre `Introduccion/`: 14 diapositivas en un lienzo de 16:9 que se adapta a la pantalla.
-- **Contenido:** el tamaño del Cabra Corral comparado con el del San Roque, la actividad, los actores, los problemas, el relevamiento, el objetivo, la propuesta, cómo funciona y cómo está construido (con los logos de las tecnologías).
+El botón **Introducción** de la barra, antes de Pescador, abre `Introduccion/`: 15 diapositivas en un lienzo de 16:9 que se adapta a la pantalla.
+- **Contenido:** el tamaño del Cabra Corral comparado con el del San Roque, la actividad, los actores, los problemas, el relevamiento, el objetivo, la propuesta, cómo funciona, cómo está construido (con los logos de las tecnologías) y la seguridad (las cuatro capas y las pruebas).
 - **Demo:** "Ir al sistema" vuelve a la app con el perfil que estaba.
 - **Cierre:** después de la demo vienen las conclusiones, las limitaciones y "Gracias", con un QR para probar la app.
 
@@ -277,7 +277,7 @@ Manejo:
 - **Retroceder:** ←, RePág o Retroceso.
 - **Otras teclas:** Inicio y Fin van a la primera y a la última; F pone pantalla completa.
 - **Pasos:** algunos elementos aparecen de a uno, con cada avance.
-- **Dirección:** el número de diapositiva queda en la dirección (`#5`). Al volver de la demo, la introducción sigue donde se dejó.
+- **Dirección:** el número de diapositiva queda en la dirección (`#5`). Al volver de la demo o al recargar, la introducción sigue donde se dejó, con los pasos que ya se habían mostrado.
 - **PDF:** al imprimirla se puede guardar en PDF, una diapositiva por página.
 
 Los textos están en `Introduccion/index.html`, uno por diapositiva (`<section class="slide">`), y se editan ahí. Los contornos de los dos lagos (`lagos.json`) son de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL) y están a la misma escala (1 unidad = 50 m). Los logos de las tecnologías son de [Simple Icons](https://simpleicons.org) 13.21.0 (CC0); cada marca pertenece a su dueño.

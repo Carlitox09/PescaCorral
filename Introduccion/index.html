@@ -55,6 +55,8 @@
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M4 9h15M15 5l4 4-4 4M20 15H5M9 11l-4 4 4 4"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
       <!-- Logos de las tecnologías: Simple Icons 13.21.0 (CC0) -->
       <symbol id="t-html5" viewBox="0 0 24 24"><path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></symbol>
       <symbol id="t-css3" viewBox="0 0 24 24"><path fill="#1572B6" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></symbol>
@@ -314,7 +316,32 @@
         <p class="fuente">Fuente: arquitectura de la tesis (Figura 18). Logos: Simple Icons (CC0); cada marca pertenece a su dueño.</p>
       </section>
 
-      <!-- 12 · Conclusiones -->
+      <!-- 12 · Seguridad -->
+      <section class="slide" data-titulo="Seguridad">
+        <p class="kicker a">Cómo se protegen los datos</p>
+        <h2 class="titulo a" style="--d:100ms">Seguridad</h2>
+        <div class="centrar">
+          <div class="tarjetas capas">
+            <div class="tarjeta" data-paso="1"><div class="tarjeta__ic"><svg class="ic"><use href="#i-key"/></svg></div>
+              <h3>Ingreso</h3><p>El público entra con Google: la app nunca ve su contraseña. El personal usa usuario y una contraseña de 12 caracteres o más, y la sesión se cierra tras 30 minutos sin uso.</p></div>
+            <div class="tarjeta tarjeta--agua" data-paso="2"><div class="tarjeta__ic"><svg class="ic"><use href="#i-database"/></svg></div>
+              <h3>Seguridad por fila (RLS)</h3><p>Cada perfil ve sólo lo que le corresponde: el pescador, sus reservas; el dueño, su flota. Lo controla la base en sus 16 tablas, aunque alguien manipule la app.</p></div>
+            <div class="tarjeta tarjeta--ocre" data-paso="3"><div class="tarjeta__ic"><svg class="ic"><use href="#i-check"/></svg></div>
+              <h3>Reglas en la base</h3><p>Reservas, permisos y pagos se crean sólo con funciones de la base, que validan todo (cuenta activa, lugares libres, pasajeros) y calculan el importe.</p></div>
+            <div class="tarjeta tarjeta--verde" data-paso="4"><div class="tarjeta__ic"><svg class="ic"><use href="#i-lock"/></svg></div>
+              <h3>Sin sesión, nada</h3><p>Sin iniciar sesión no se accede a ningún dato. Una cuenta desactivada pierde el acceso en el acto y se cierran sus sesiones abiertas.</p></div>
+          </div>
+          <div class="pruebas" data-paso="5">
+            <div class="pruebas__dato"><b>24 de 70</b><span>casos fallaban antes de las correcciones</span></div>
+            <svg class="ic pruebas__flecha" aria-hidden="true"><use href="#i-arrow"/></svg>
+            <div class="pruebas__dato pruebas__dato--ok"><b>161 de 161</b><span>casos pasan hoy</span></div>
+            <p class="pruebas__texto">Un script se hace pasar por cada perfil e intenta lo permitido y lo prohibido. Además se probó la API desde afuera, sin iniciar sesión.</p>
+          </div>
+        </div>
+        <p class="fuente">Fuente: sección Seguridad y Tabla 28 de la tesis.</p>
+      </section>
+
+      <!-- 13 · Conclusiones -->
       <section class="slide" data-titulo="Conclusiones">
         <p class="kicker a">Cierre</p>
         <h2 class="titulo a" style="--d:100ms">Conclusiones</h2>
@@ -333,7 +360,7 @@
         <p class="fuente">Fuente: conclusiones de la tesis.</p>
       </section>
 
-      <!-- 13 · Limitaciones y próximos pasos -->
+      <!-- 14 · Limitaciones y próximos pasos -->
       <section class="slide" data-titulo="Limitaciones y próximos pasos">
         <p class="kicker a">Cierre</p>
         <h2 class="titulo a" style="--d:100ms">Limitaciones y próximos pasos</h2>
@@ -359,7 +386,7 @@
         <p class="fuente">Fuente: conclusiones de la tesis.</p>
       </section>
 
-      <!-- 14 · Gracias -->
+      <!-- 15 · Gracias -->
       <section class="slide slide--oscura gracias" data-titulo="Gracias">
         <svg class="portada__logo a" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
         <h2 class="gracias__titulo a" style="--d:150ms">¡Gracias!</h2>
@@ -378,7 +405,7 @@
 
   <nav class="controles" aria-label="Controles de la presentación">
     <button type="button" id="btn-anterior" aria-label="Anterior"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-    <span class="contador" id="contador" aria-hidden="true">1 / 14</span>
+    <span class="contador" id="contador" aria-hidden="true">1 / 15</span>
     <button type="button" id="btn-siguiente" aria-label="Siguiente"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
     <button type="button" id="btn-completa" aria-label="Pantalla completa (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
     <a class="ir" href="../#/home" data-ir-sistema>Ir al sistema <svg class="ic"><use href="#i-arrow"/></svg></a>

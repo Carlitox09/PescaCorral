@@ -90,7 +90,7 @@
     btnAnterior.disabled = n === 0 && paso === 0;
     btnSiguiente.disabled = n === total - 1 && paso === pasosDe(slides[n]);
     if (location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
-    try { sessionStorage.setItem(ULTIMA_KEY, String(n)); } catch (e) { /* sin almacenamiento */ }
+    try { sessionStorage.setItem(ULTIMA_KEY, `${n}:${paso}`); } catch (e) { /* sin almacenamiento */ }
   }
   function siguiente() {
     if (paso < pasosDe(slides[actual])) irA(actual, paso + 1);
@@ -101,12 +101,18 @@
     else if (actual > 0) irA(actual - 1, pasosDe(slides[actual - 1]));
   }
   /* Diapositiva inicial: la de la dirección (#5) o, si no tiene, la última vista
-   * en esta pestaña: al volver de la demo se sigue donde se dejó. */
+   * en esta pestaña ("diapositiva:paso"): al volver de la demo se sigue donde se
+   * dejó, con los pasos que ya se habían mostrado (también al recargar). */
   const ULTIMA_KEY = "pescacorral.intro";
+  const guardada = () => {
+    try { return (sessionStorage.getItem(ULTIMA_KEY) || "").split(":").map((x) => parseInt(x, 10)); } catch (e) { return []; }
+  };
   const desdeDireccion = () => {
     const n = parseInt(location.hash.slice(1), 10);
-    if (Number.isFinite(n)) return n - 1;
-    try { const u = parseInt(sessionStorage.getItem(ULTIMA_KEY), 10); return Number.isFinite(u) ? u : 0; } catch (e) { return 0; }
+    const [u, p] = guardada();
+    const pasoGuardado = Number.isFinite(p) ? p : 0;
+    if (Number.isFinite(n)) return [n - 1, n - 1 === u ? pasoGuardado : 0];
+    return Number.isFinite(u) ? [u, pasoGuardado] : [0, 0];
   };
 
   function pantallaCompleta() {
@@ -186,8 +192,11 @@
   }
 
   window.addEventListener("resize", escalar);
-  window.addEventListener("hashchange", () => { if (desdeDireccion() !== actual) irA(desdeDireccion()); });
+  window.addEventListener("hashchange", () => {
+    const n = parseInt(location.hash.slice(1), 10) - 1;
+    if (Number.isFinite(n) && n !== actual) irA(n);
+  });
   escalar();
-  irA(desdeDireccion());
+  irA(...desdeDireccion());
   despertar();
 })();

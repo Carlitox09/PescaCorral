@@ -214,6 +214,19 @@ a { color: inherit; }
 .tec svg { width: 44px; height: 44px; }
 .tec span { font-size: 15px; font-weight: 800; color: var(--text-2); line-height: 1.2; }
 
+/* ------------------------------- Seguridad ------------------------------- */
+.capas { gap: 18px; margin-top: 0; }
+.capas .tarjeta { padding: 20px 20px 22px; }
+.capas .tarjeta__ic { width: 50px; height: 50px; margin-bottom: 12px; }
+.capas .tarjeta h3 { font-size: 21px; }
+.capas .tarjeta p { font-size: 17.5px; line-height: 1.38; margin-top: 8px; }
+.pruebas { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 22px; margin-top: 22px; padding: 18px 26px; border-radius: 20px; background: var(--granate-900); color: #fff; box-shadow: 0 18px 40px rgba(59,13,20,.2); }
+.pruebas__dato b { display: block; font-size: 34px; font-weight: 800; line-height: 1.05; color: #F3B7AE; white-space: nowrap; }
+.pruebas__dato--ok b { color: var(--ocre-400); }
+.pruebas__dato span { display: block; font-size: 16px; color: #F1D9CF; margin-top: 4px; max-width: 170px; line-height: 1.3; }
+.pruebas__flecha { width: 34px; height: 34px; color: var(--ocre-400); stroke-width: 2.6; }
+.pruebas__texto { font-size: 18px; color: #F6E7E0; line-height: 1.4; padding-left: 22px; border-left: 2px solid #ffffff2e; }
+
 /* ------------------------------ Conclusiones ----------------------------- */
 .niveles .tarjeta p { font-size: 18.5px; }
 .adopcion { margin-top: 24px; display: flex; gap: 16px; align-items: center; padding: 18px 24px; border-radius: 18px; background: var(--agua-100); color: var(--agua-700); font-size: 21px; font-weight: 700; }
