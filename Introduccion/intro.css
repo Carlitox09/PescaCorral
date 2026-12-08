@@ -101,6 +101,7 @@ a { color: inherit; }
 .mapa__rotulo { font-size: 20px; font-weight: 800; fill: var(--granate-900); }
 .mapa__sub { font-size: 15px; font-weight: 600; fill: var(--muted); }
 .mapa__escala text { font-size: 15px; font-weight: 700; fill: var(--text-2); }
+.mapa__escala .mapa__escala-nota { font-size: 14px; font-weight: 600; fill: var(--muted); }
 #sr-mueve { transition: transform 1.6s cubic-bezier(.3,.7,.2,1); }
 /* El San Roque entero se apoya sobre el brazo sur del Cabra Corral */
 .slide.en-paso-1 #sr-mueve { transform: translate(-436px, 137px); }
@@ -167,13 +168,6 @@ a { color: inherit; }
 .cita::before { content: "«"; position: absolute; left: 22px; top: 6px; font-size: 76px; font-style: normal; color: var(--ocre-400); line-height: 1; }
 .cita small { display: block; margin-top: 10px; font-size: 17px; font-style: normal; color: #F1D9CF; }
 
-/* ----------------------------- Antecedentes ------------------------------ */
-.antecedente { display: flex; gap: 16px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
-.antecedente h3 { font-size: 23px; font-weight: 800; color: var(--granate-900); }
-.antecedente p { font-size: 19px; color: var(--text-2); margin-top: 6px; }
-.vacio { margin-top: 26px; display: flex; gap: 18px; align-items: center; padding: 22px 26px; border-radius: 20px; background: var(--ocre-100); border: 1px solid #F2DDB3; font-size: 24px; font-weight: 700; color: #5B3A0C; }
-.vacio .ic { width: 40px; height: 40px; color: var(--ocre-600); }
-
 /* ------------------------------- Objetivos ------------------------------- */
 .objetivo-general { margin-top: 24px; padding: 22px 26px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--ocre-500); font-size: 22px; color: var(--text); line-height: 1.42; }
 .objetivo-general b { color: var(--granate-800); }
@@ -198,34 +192,28 @@ a { color: inherit; }
 .nodo__n { position: absolute; top: -16px; left: 20px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--granate-700); color: #fff; font-weight: 800; font-size: 18px; }
 .nodo h3 { font-size: 23px; font-weight: 800; color: var(--granate-900); margin-top: 6px; }
 .nodo p { font-size: 18.5px; color: var(--text-2); margin-top: 10px; line-height: 1.42; }
+/* El Municipio, destacado en agua: cierra el circuito */
+.nodo--municipio { border: 2px solid var(--agua-500); background: #F3FAFC; }
+.nodo--municipio .nodo__n { background: var(--agua-700); }
+.nodo--municipio .tarjeta__ic { background: var(--agua-100); color: var(--agua-700); }
 
 /* ------------------------------ Arquitectura ----------------------------- */
-.arq { flex: 0 0 600px; display: grid; gap: 16px; align-content: start; }
-.arq__fila { display: flex; gap: 16px; align-items: stretch; }
-.caja { flex: 1; border-radius: 18px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); }
-.caja h3 { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: var(--granate-900); }
-.caja p { font-size: 17px; color: var(--text-2); margin-top: 6px; line-height: 1.4; }
-.caja--app { border-top: 6px solid var(--granate-600); }
-.caja--pages { border-top: 6px solid var(--negro); flex: 0 0 200px; }
-.caja--supa { border-top: 6px solid var(--verde-700); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chips span { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 16px; font-weight: 700; color: var(--text-2); }
-.flecha-v { height: 26px; display: grid; place-items: center; color: var(--ocre-500); }
-.flecha-v .ic { width: 30px; height: 30px; stroke-width: 3; }
-.datos { flex: 1; display: grid; gap: 16px; align-content: start; }
-.dato { display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-.dato__valor { flex: none; min-width: 120px; font-size: 40px; font-weight: 800; color: var(--granate-800); line-height: 1; text-align: center; }
-.dato p { font-size: 18.5px; color: var(--text-2); line-height: 1.38; }
-.dato p b { color: var(--text); }
-
-/* ----------------------------- Lanzador ---------------------------------- */
-.perfiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 42px; }
-.perfil { display: flex; flex-direction: column; gap: 12px; padding: 26px 22px; border-radius: 22px; text-decoration: none; background: #ffffff14; border: 1px solid #ffffff2e; color: #fff; transition: background .2s, transform .2s; }
-.perfil:hover, .perfil:focus-visible { background: #ffffff26; transform: translateY(-4px); }
-.perfil .tarjeta__ic { background: var(--grad-cta); color: var(--negro); margin: 0; }
-.perfil b { font-size: 26px; font-weight: 800; }
-.perfil span { font-size: 18px; color: #F1D9CF; line-height: 1.38; }
-.perfil__ir { margin-top: auto; font-size: 17px; font-weight: 800; color: var(--ocre-400); }
+.arquitectura { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: stretch; }
+.capa { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--granate-600); border-radius: 20px; padding: 22px 24px; box-shadow: 0 10px 24px rgba(59,13,20,.07); }
+.capa--datos { border-top-color: var(--verde-700); }
+.capa__cab { display: flex; align-items: center; gap: 14px; }
+.capa__cab .tarjeta__ic { margin: 0; width: 52px; height: 52px; }
+.capa--datos .capa__cab .tarjeta__ic { background: #E1F1E7; color: var(--verde-700); }
+.capa h3 { font-size: 23px; font-weight: 800; color: var(--granate-900); line-height: 1.2; }
+.capa p { font-size: 19px; color: var(--text-2); margin-top: 12px; line-height: 1.42; }
+.capa p b { color: var(--text); }
+.capa .capa__nota { font-size: 17px; color: var(--muted); margin-top: 8px; }
+.conector { display: grid; place-items: center; color: var(--ocre-500); }
+.conector .ic { width: 40px; height: 40px; stroke-width: 2.6; }
+.tecnologias { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; margin-top: 26px; }
+.tec { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
+.tec svg { width: 44px; height: 44px; }
+.tec span { font-size: 15px; font-weight: 800; color: var(--text-2); line-height: 1.2; }
 
 /* ------------------------------ Conclusiones ----------------------------- */
 .niveles .tarjeta p { font-size: 18.5px; }
@@ -245,9 +233,6 @@ a { color: inherit; }
 .gracias__qr b { display: block; font-size: 26px; }
 .gracias__qr span { display: block; font-size: 19px; color: #F1D9CF; margin-top: 8px; line-height: 1.45; }
 .gracias__qr code { font-family: inherit; font-weight: 800; color: var(--ocre-400); }
-
-/* Etiqueta de las diapositivas de respaldo */
-.respaldo { position: absolute; top: 26px; right: 30px; padding: 6px 12px; border-radius: 999px; background: var(--negro); color: var(--ocre-400); font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 
 /* ------------------------------- Controles ------------------------------- */
 .controles {

@@ -381,21 +381,6 @@ export function barraPresentacion(ctx) {
 }
 
 const inicioDelPerfil = (rol) => (isAdmin(rol) ? "/admin" : "/home");
-
-/* #/presentacion/<rol>: la diapositiva "Veamos el sistema" de la introducción
- * (Introduccion/) abre la aplicación como el perfil elegido. */
-export async function viewIrPerfil(ctx) {
-  const rol = PERFILES_PRESENTACION.some(([r]) => r === ctx.params.rol) ? ctx.params.rol : null;
-  if (!D.PRESENTACION || !rol) { ctx.go("/home"); return; }
-  try {
-    await D.cambiarPerfilPresentacion(rol);
-    ctx.go(inicioDelPerfil(rol));
-  } catch (err) {
-    U.toast(err.message, "err");
-    ctx.go(inicioDelPerfil(ctx.session.profile.rol));
-  }
-}
-
 async function cambiarPerfil(rol) {
   try {
     await D.cambiarPerfilPresentacion(rol);

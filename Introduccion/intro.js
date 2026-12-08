@@ -26,14 +26,11 @@
   });
 
   // La introducción se abre desde el modo presentación (/Defensa); fuera de él,
-  // los enlaces a la aplicación llevan al ingreso del modo presentación.
+  // "Ir al sistema" lleva al ingreso del modo presentación.
   const enPresentacion = (() => {
     try { return sessionStorage.getItem("pescacorral.presentacion") === "1"; } catch (e) { return false; }
   })();
   document.querySelectorAll("[data-ir-sistema]").forEach((a) => { a.href = enPresentacion ? "../#/home" : "../Defensa/"; });
-  document.querySelectorAll("a[data-perfil]").forEach((a) => {
-    a.href = enPresentacion ? `../#/presentacion/${a.dataset.perfil}` : "../Defensa/";
-  });
 
   /* Lienzo de 1280 × 720 escalado a la ventana (con bandas si la proporción no es 16:9). */
   function escalar() {
