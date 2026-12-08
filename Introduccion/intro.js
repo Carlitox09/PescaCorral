@@ -14,6 +14,7 @@
   const contador = document.getElementById("contador");
   const barraProgreso = document.querySelector("#progreso span");
   const anuncio = document.getElementById("anuncio");
+  const btnPortada = document.getElementById("btn-portada");
   const btnAnterior = document.getElementById("btn-anterior");
   const btnSiguiente = document.getElementById("btn-siguiente");
   const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -87,7 +88,7 @@
     if (cambia) contarEn(slides[n]);
     contador.textContent = `${n + 1} / ${total}`;
     barraProgreso.style.width = `${((n + 1) / total) * 100}%`;
-    btnAnterior.disabled = n === 0 && paso === 0;
+    btnPortada.disabled = btnAnterior.disabled = n === 0 && paso === 0;
     btnSiguiente.disabled = n === total - 1 && paso === pasosDe(slides[n]);
     if (location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     try { sessionStorage.setItem(ULTIMA_KEY, `${n}:${paso}`); } catch (e) { /* sin almacenamiento */ }
@@ -159,6 +160,7 @@
   document.querySelector(".controles").addEventListener("focusin", despertar);
   // Con el mouse, el botón no se queda con el foco: así los controles se pueden ocultar.
   const conClic = (fn) => (e) => { fn(); if (e.detail > 0) e.currentTarget.blur(); };
+  btnPortada.addEventListener("click", conClic(() => irA(0, 0)));
   btnAnterior.addEventListener("click", conClic(anterior));
   btnSiguiente.addEventListener("click", conClic(siguiente));
   document.getElementById("btn-completa").addEventListener("click", conClic(pantallaCompleta));

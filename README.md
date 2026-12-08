@@ -276,6 +276,7 @@ Manejo:
 - **Avanzar:** →, espacio, Enter o AvPág (también con un presentador inalámbrico).
 - **Retroceder:** ←, RePág o Retroceso.
 - **Otras teclas:** Inicio y Fin van a la primera y a la última; F pone pantalla completa.
+- **Barra de abajo:** Portada (vuelve a la primera diapositiva), anterior, siguiente, pantalla completa e "Ir al sistema". Se oculta sola si el mouse no se mueve.
 - **Pasos:** algunos elementos aparecen de a uno, con cada avance.
 - **Dirección:** el número de diapositiva queda en la dirección (`#5`). Al volver de la demo o al recargar, la introducción sigue donde se dejó, con los pasos que ya se habían mostrado.
 - **PDF:** al imprimirla se puede guardar en PDF, una diapositiva por página.

@@ -262,8 +262,16 @@ body.quieto .controles { opacity: 0; pointer-events: none; }
 .controles button:disabled { opacity: .35; cursor: default; background: none; }
 .controles .ic { width: 22px; height: 22px; }
 .contador { min-width: 76px; text-align: center; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #EBD9C6; }
-.controles .ir { background: var(--grad-cta); color: var(--negro); margin-left: 6px; }
+.controles .ir { background: var(--grad-cta); color: var(--negro); margin-left: 6px; white-space: nowrap; }
 .controles .ir:hover { background: var(--grad-cta); filter: brightness(1.05); }
+/* En pantallas angostas, "Portada" queda sólo con el ícono y se oculta pantalla completa. */
+@media (max-width: 640px) {
+  .controles .ctl-txt { display: none; }
+  .contador { min-width: 58px; }
+}
+@media (max-width: 430px) {
+  #btn-completa { display: none; }
+}
 .progreso { position: fixed; left: 0; right: 0; bottom: 0; height: 5px; background: #ffffff14; z-index: 19; }
 .progreso span { display: block; height: 100%; width: 0; background: var(--ocre-500); transition: width .4s ease; }
 
