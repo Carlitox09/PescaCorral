@@ -101,7 +101,6 @@ a { color: inherit; }
 .mapa__rotulo { font-size: 20px; font-weight: 800; fill: var(--granate-900); }
 .mapa__sub { font-size: 15px; font-weight: 600; fill: var(--muted); }
 .mapa__escala text { font-size: 15px; font-weight: 700; fill: var(--text-2); }
-.mapa__escala .mapa__escala-nota { font-size: 14px; font-weight: 600; fill: var(--muted); }
 #sr-mueve { transition: transform 1.6s cubic-bezier(.3,.7,.2,1); }
 /* El San Roque entero se apoya sobre el brazo sur del Cabra Corral */
 .slide.en-paso-1 #sr-mueve { transform: translate(-436px, 137px); }
