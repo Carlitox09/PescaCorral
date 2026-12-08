@@ -264,7 +264,7 @@ body.quieto .controles { opacity: 0; pointer-events: none; }
 .contador { min-width: 76px; text-align: center; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #EBD9C6; }
 .controles .ir { background: var(--grad-cta); color: var(--negro); margin-left: 6px; white-space: nowrap; }
 .controles .ir:hover { background: var(--grad-cta); filter: brightness(1.05); }
-/* En pantallas angostas, "Portada" queda sólo con el ícono y se oculta pantalla completa. */
+/* En pantallas angostas, "Inicio" queda sólo con el ícono y se oculta pantalla completa. */
 @media (max-width: 640px) {
   .controles .ctl-txt { display: none; }
   .contador { min-width: 58px; }

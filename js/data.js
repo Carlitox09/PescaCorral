@@ -255,58 +255,88 @@ const todayISO = () => dateISO(new Date());
 
 function seedDemo() {
   DB = loadDB();
-  if (DB && DB.__v === 11) return;
+  if (DB && DB.__v === 12) return;
 
   const rnd = mulberry32(20260628);
   const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+  const sinTildes = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const dniAl = () => formatoDni(String(20000000 + Math.floor(rnd() * 25000000)));
+  const telAl = (area) => `+54 ${area} ${4 + Math.floor(rnd() * 3)}${String(Math.floor(rnd() * 10 ** (9 - area.length))).padStart(9 - area.length, "0")}`;
+  const fechaDe = (off) => dateISO(isoFromOffset(off));
 
   /* --- Especies habilitadas en el Cabra Corral (Res. 567/2026 de la Provincia, art. 26.3),
-   *     con el precio de cada una en el permiso y su cupo y medida mínima --- */
+   *     con el precio de cada una en el permiso y su cupo y medida mínima. Los
+   *     umbrales mensuales están a la escala de los datos de ejemplo. --- */
   const especies = [
-    { id: uid(), nombre: "Pejerrey", nombre_cientifico: "Odontesthes bonariensis", precio_permiso: 2000, activa: true, umbral_permisos: 30, descripcion: "Cupo: 20 por pescador y excursión. Medida mínima: 21 cm." },
-    { id: uid(), nombre: "Bagre blanco", nombre_cientifico: "Pimelodus albicans", precio_permiso: 1500, activa: true, umbral_permisos: 25, descripcion: "También llamado moncholo. Cupo: 5 por pescador y excursión. Medida mínima: 35 cm." },
-    { id: uid(), nombre: "Bocacha", nombre_cientifico: "Oligosarcus jenynsii y O. bolivianus", precio_permiso: 1000, activa: true, umbral_permisos: 20, descripcion: "Cupo: 10 por pescador y excursión. Sin medida mínima." },
-    { id: uid(), nombre: "Mojarras", nombre_cientifico: "Astyanax sp. y Bryconamericus sp.", precio_permiso: 1000, activa: true, umbral_permisos: 20, descripcion: "Cupo: 15 por pescador y excursión. Sin medida mínima." },
+    { id: uid(), nombre: "Pejerrey", nombre_cientifico: "Odontesthes bonariensis", precio_permiso: 2000, activa: true, umbral_permisos: 100, descripcion: "Cupo: 20 por pescador y excursión. Medida mínima: 21 cm." },
+    { id: uid(), nombre: "Bagre blanco", nombre_cientifico: "Pimelodus albicans", precio_permiso: 1500, activa: true, umbral_permisos: 40, descripcion: "También llamado moncholo. Cupo: 5 por pescador y excursión. Medida mínima: 35 cm." },
+    { id: uid(), nombre: "Bocacha", nombre_cientifico: "Oligosarcus jenynsii y O. bolivianus", precio_permiso: 1000, activa: true, umbral_permisos: 40, descripcion: "Cupo: 10 por pescador y excursión. Sin medida mínima." },
+    { id: uid(), nombre: "Mojarras", nombre_cientifico: "Astyanax sp. y Bryconamericus sp.", precio_permiso: 1000, activa: true, umbral_permisos: 40, descripcion: "Cupo: 15 por pescador y excursión. Sin medida mínima." },
   ];
   const pejerrey = especies[0];
 
-  /* --- Usuarios demo --- */
-  const uPescador = { id: uid(), nombre: "Carlos", apellido: "Romero", email: "pescador@demo.com", telefono: "+54 387 4123456", dni: "24.356.789", rol: "pescador", activo: true, perfil_completo: true, created_at: isoFromOffset(-120).toISOString() };
-  const uDueno    = { id: uid(), nombre: "Juan", apellido: "Pérez", email: "dueno@demo.com", telefono: "+54 387 4998877", dni: "20.111.222", rol: "dueno", activo: true, perfil_completo: true, created_at: isoFromOffset(-200).toISOString() };
-  const uMuni     = { id: uid(), nombre: "Laura", apellido: "Gómez", email: "municipio@demo.com", telefono: "+54 387 4100100", dni: "27.654.321", rol: "admin_municipal", activo: true, perfil_completo: true, created_at: isoFromOffset(-300).toISOString() };
-  const uAdmin    = { id: uid(), nombre: "Sofía", apellido: "Díaz", email: "admin@demo.com", telefono: "+54 387 4555000", dni: "30.222.111", rol: "admin_sistema", activo: true, perfil_completo: true, created_at: isoFromOffset(-300).toISOString() };
-  const usuarios = [uPescador, uDueno, uMuni, uAdmin];
+  /* --- Cuentas de los cuatro perfiles --- */
+  const uPescador = { id: uid(), nombre: "Carlos", apellido: "Romero", email: "pescador@demo.com", telefono: "+54 387 4123456", dni: "24.356.789", rol: "pescador", activo: true, perfil_completo: true, created_at: isoFromOffset(-240).toISOString() };
+  const uDueno    = { id: uid(), nombre: "Juan", apellido: "Pérez", email: "dueno@demo.com", telefono: "+54 387 4998877", dni: "20.111.222", rol: "dueno", activo: true, perfil_completo: true, created_at: isoFromOffset(-300).toISOString() };
+  const uMuni     = { id: uid(), nombre: "Laura", apellido: "Gómez", email: "municipio@demo.com", telefono: "+54 387 4100100", dni: "27.654.321", rol: "admin_municipal", activo: true, perfil_completo: true, created_at: isoFromOffset(-320).toISOString() };
+  const uAdmin    = { id: uid(), nombre: "Sofía", apellido: "Díaz", email: "admin@demo.com", telefono: "+54 387 4555000", dni: "30.222.111", rol: "admin_sistema", activo: true, perfil_completo: true, created_at: isoFromOffset(-320).toISOString() };
+
+  /* --- Público de ejemplo: personas ficticias, con correos example.com (un dominio
+   *     reservado que no recibe correo). Pescadores y turistas de Salta y de otras
+   *     provincias (por la característica del teléfono), una cuenta desactivada y
+   *     otro dueño de catamarán. --- */
+  const PUBLICO = [
+    ["Gustavo", "Medina", "387"], ["Mariela", "Gutiérrez", "387"], ["Federico", "Aráoz", "387"], ["Valeria", "Cornejo", "387"],
+    ["Nicolás", "Ovejero", "387"], ["Carolina", "Saravia", "387"], ["Ricardo", "Figueroa", "387"], ["Silvina", "Tolaba", "387"],
+    ["Hernán", "Zerpa", "387"], ["Gabriela", "Mamaní", "388"], ["Pablo", "Chocobar", "381"], ["Natalia", "Arias", "381"],
+    ["Sebastián", "Torino", "387"], ["Florencia", "Lávaque", "387"], ["Matías", "Guaymás", "387"], ["Daniela", "Burgos", "351"],
+    ["Esteban", "Villagrán", "351"], ["Romina", "Aguirre", "11"], ["Leandro", "Cardozo", "11"], ["Julieta", "Mendoza", "341"],
+    ["Alejandro", "Paz", "387"], ["Mónica", "Quispe", "388"],
+  ];
+  const publico = PUBLICO.map(([nombre, apellido, area]) => ({
+    id: uid(), nombre, apellido, email: `${sinTildes(nombre)}.${sinTildes(apellido)}@example.com`, telefono: telAl(area), dni: dniAl(),
+    rol: "pescador", activo: apellido !== "Zerpa", perfil_completo: true,
+    created_at: isoFromOffset(-(175 + Math.floor(rnd() * 120)), 8 + Math.floor(rnd() * 13)).toISOString(),
+  }));
+  const publicoActivo = publico.filter((u) => u.activo);
+  const uDueno2 = { id: uid(), nombre: "Marcelo", apellido: "Ríos", email: "marcelo.rios@example.com", telefono: "+54 387 4667788", dni: "22.876.543", rol: "dueno", activo: true, perfil_completo: true, created_at: isoFromOffset(-280).toISOString() };
+  const usuarios = [uPescador, uDueno, uMuni, uAdmin, ...publico, uDueno2];
 
   /* --- Catamaranes (datos de los prototipos del TFG) --- */
   const catData = [
-    { nombre: "Don Juan II", capacidad: 20, precio: 8000, estado: "activa",        prop: uDueno.id, hab: "HAB-2024-018", desc: "Catamarán techado con baño y cocina. Salidas diarias al espejo de agua.", fotos: FOTOS_DEMO.donJuan },
-    { nombre: "El Pato",     capacidad: 16, precio: 7500, estado: "activa",        prop: uDueno.id, hab: "HAB-2024-007", desc: "Embarcación familiar, ideal para grupos pequeños y principiantes.", fotos: FOTOS_DEMO.elPato },
-    { nombre: "La Victoria", capacidad: 18, precio: 8500, estado: "activa",        prop: null,      hab: "HAB-2023-031", desc: "Cubierta amplia y sombra. Equipamiento de pesca incluido." },
-    { nombre: "Don Pescador",capacidad: 12, precio: 9500, estado: "activa",        prop: null,      hab: "HAB-2024-022", desc: "Salidas premium con guía de pesca especializado." },
-    { nombre: "Lago Azul",   capacidad: 14, precio: 8000, estado: "mantenimiento", prop: null,      hab: "HAB-2022-014", desc: "Temporalmente fuera de servicio por mantenimiento de motor." },
+    { nombre: "Don Juan II", capacidad: 20, precio: 8000, estado: "activa",        prop: uDueno.id,  hab: "HAB-2024-018", desc: "Catamarán techado con baño y cocina. Salidas diarias al espejo de agua.", fotos: FOTOS_DEMO.donJuan },
+    { nombre: "El Pato",     capacidad: 16, precio: 7500, estado: "activa",        prop: uDueno.id,  hab: "HAB-2024-007", desc: "Embarcación familiar, ideal para grupos pequeños y principiantes.", fotos: FOTOS_DEMO.elPato },
+    { nombre: "La Victoria", capacidad: 18, precio: 8500, estado: "activa",        prop: null,       hab: "HAB-2023-031", desc: "Cubierta amplia y sombra. Equipamiento de pesca incluido." },
+    { nombre: "Don Pescador",capacidad: 12, precio: 9500, estado: "activa",        prop: uDueno2.id, hab: "HAB-2024-022", desc: "Salidas premium con guía de pesca especializado." },
+    { nombre: "Lago Azul",   capacidad: 14, precio: 8000, estado: "mantenimiento", prop: null,       hab: "HAB-2022-014", desc: "Temporalmente fuera de servicio por mantenimiento de motor." },
   ];
   const catamaranes = [], lugares = [];
   for (const c of catData) {
     const id = uid();
-    catamaranes.push({ id, id_propietario: c.prop, nombre: c.nombre, descripcion: c.desc, capacidad: c.capacidad, precio: c.precio, habilitacion: c.hab, estado: c.estado, fotos: c.fotos || [], created_at: isoFromOffset(-150).toISOString() });
+    catamaranes.push({ id, id_propietario: c.prop, nombre: c.nombre, descripcion: c.desc, capacidad: c.capacidad, precio: c.precio, habilitacion: c.hab, estado: c.estado, fotos: c.fotos || [], created_at: isoFromOffset(-330).toISOString() });
     for (let n = 1; n <= c.capacidad; n++)
       lugares.push({ id: uid(), id_catamaran: id, numero: n, ubicacion: ubicacionLugar(n, c.capacidad), activo: true });
   }
-  const activos = catamaranes.filter((c) => c.estado === "activa");
+  const porNombre = (n) => catamaranes.find((c) => c.nombre === n);
+  const donJuan = porNombre("Don Juan II"), elPato = porNombre("El Pato"), laVictoria = porNombre("La Victoria"), donPescador = porNombre("Don Pescador");
+  // Cuánto se elige cada catamarán al reservar (los dos de Juan Pérez, los más pedidos).
+  const PESO_CAT = [[donJuan, 34], [elPato, 26], [laVictoria, 22], [donPescador, 18]];
+  const catamaranAl = () => { let x = rnd() * 100; for (const [c, p] of PESO_CAT) { if ((x -= p) < 0) return c; } return donJuan; };
 
-  /* --- Reservas / asientos / pagos / permisos sintéticos --- */
+  /* --- Reservas, lugares, pagos y permisos --- */
   const reservas = [], reserva_lugar = [], pagos = [], permisos = [], notificaciones = [];
   let seq = 215, seqReserva = 1001;
   const metodos = ["tarjeta", "mercadopago", "efectivo"];
   const lugaresDe = (catId) => lugares.filter((l) => l.id_catamaran === catId);
   const ocupadoSet = new Set(); // `${lugarId}|${fecha}|${turno}`
 
-  // Acompañantes de ejemplo (lista de embarque): nombre, DNI y su permiso.
-  const NOMBRES = ["Lucía Fernández", "Martín Sosa", "Ana Quiroga", "Diego Ruiz", "Paula Cruz", "Jorge Leal", "Sofía Ibarra", "Raúl Vera"];
-  const dniAl = () => formatoDni(String(20000000 + Math.floor(rnd() * 25000000)));
+  // Acompañantes (lista de embarque): nombre, DNI y su permiso.
+  const NOMBRES = ["Lucía Fernández", "Martín Sosa", "Ana Quiroga", "Diego Ruiz", "Paula Cruz", "Jorge Leal", "Sofía Ibarra", "Raúl Vera",
+    "Camila Ortiz", "Bruno Salas", "Agustina Peralta", "Tomás Vega", "Micaela Rojas", "Facundo Herrera", "Rocío Juárez", "Iván Molina",
+    "Belén Navarro", "Franco Giménez", "Milagros Ponce", "Gonzalo Luna", "Antonella Brizuela", "Lautaro Correa", "Victoria Rivas", "Emiliano Soria"];
   function crearReservaDemo({ cat, fecha, turno, nLugares, especie, estadoReserva, titular }) {
     const libres = lugaresDe(cat.id).filter((l) => !ocupadoSet.has(`${l.id}|${fecha}|${turno}`));
-    if (!libres.length) return;
+    if (!libres.length) return null;
     const elegidos = [];
     for (let k = 0; k < nLugares && libres.length; k++) {
       const idx = Math.floor(rnd() * libres.length);
@@ -315,12 +345,17 @@ function seedDemo() {
     elegidos.sort((a, b) => a.numero - b.numero);
     const rId = uid();
     const cancel = estadoReserva === "cancelada";
-    // Se reservó y se pagó antes de la salida (nunca en el futuro).
-    const emision = new Date(Math.min(new Date(fecha + "T10:05:00").getTime(), Date.now() - (1 + rnd() * 72) * 3600e3));
+    // Se reservó y se pagó de 0 a 6 días antes de la salida, nunca en el futuro.
+    const antes = new Date(fecha + "T12:00:00");
+    antes.setDate(antes.getDate() - Math.floor(rnd() * 7));
+    antes.setHours(8 + Math.floor(rnd() * 14), Math.floor(rnd() * 60), 0, 0);
+    const emision = new Date(Math.min(antes.getTime(), Date.now() - (1 + rnd() * 47) * 3600e3));
     const vence = new Date(fecha + "T23:59:00");
     let montoPermisos = 0;
+    const nombres = new Set();
     elegidos.forEach((l, i) => {
-      const nombre = i ? NOMBRES[Math.floor(rnd() * NOMBRES.length)] : null;
+      let nombre = null;
+      if (i) { do { nombre = pick(NOMBRES); } while (nombres.has(nombre)); nombres.add(nombre); }
       const dni = i ? dniAl() : null;
       // El titular compra el permiso; los acompañantes, casi siempre (algunos ya tienen el suyo).
       const propio = i && rnd() < 0.3 ? "LIC-" + Math.floor(1000 + rnd() * 9000) : null;
@@ -346,63 +381,108 @@ function seedDemo() {
       if (!cancel) ocupadoSet.add(`${l.id}|${fecha}|${turno}`);
     });
     const monto = cat.precio * elegidos.length + montoPermisos;
-    reservas.push({ id: rId, numero: numeroReserva(seqReserva++), id_usuario: titular.id, id_catamaran: cat.id, fecha, turno, estado: estadoReserva, cantidad_lugares: elegidos.length, monto_total: monto, monto_permiso: montoPermisos, created_at: emision.toISOString() });
+    const r = { id: rId, numero: numeroReserva(seqReserva++), id_usuario: titular.id, id_catamaran: cat.id, fecha, turno, estado: estadoReserva, cantidad_lugares: elegidos.length, monto_total: monto, monto_permiso: montoPermisos, created_at: emision.toISOString() };
+    reservas.push(r);
     pagos.push({ id: uid(), id_reserva: rId, monto, metodo: pick(metodos), estado: cancel ? "rechazado" : "aprobado", comprobante: "CMP-" + rId.replace(/-/g, "").slice(0, 10).toUpperCase(), autorizacion: "AUT-" + Math.floor(rnd() * 1e6).toString(36).toUpperCase(), fecha_pago: emision.toISOString() });
-    return { rId };
+    return r;
   }
-
-  // Histórico: ~38 reservas entre hace 30 días y hoy.
   const especiePesos = [pejerrey, pejerrey, pejerrey, especies[1], especies[2], especies[3]];
-  for (let i = 0; i < 38; i++) {
-    const off = -Math.floor(rnd() * 30);
-    const fecha = dateISO(isoFromOffset(off));
-    const cat = pick(activos);
-    const past = off < 0;
-    const estadoReserva = i % 19 === 0 ? "cancelada" : (past ? (rnd() < 0.7 ? "completada" : "confirmada") : "confirmada");
-    crearReservaDemo({ cat, fecha, turno: rnd() < 0.6 ? "manana" : "tarde", nLugares: 1 + Math.floor(rnd() * 4), especie: pick(especiePesos), estadoReserva, titular: uPescador });
-  }
+  const lugaresAl = () => { const x = rnd(); return x < 0.3 ? 1 : x < 0.65 ? 2 : x < 0.85 ? 3 : 4; };
 
-  // Reservas próximas (hoy + 3 días) en los catamaranes visibles, para que la
-  // grilla de asientos muestre lugares ocupados al demostrar la reserva.
-  const donJuan = catamaranes.find((c) => c.nombre === "Don Juan II");
-  const elPato  = catamaranes.find((c) => c.nombre === "El Pato");
-  [[donJuan, 0, 6], [donJuan, 1, 4], [elPato, 0, 3], [elPato, 2, 5], [donJuan, 2, 8]].forEach(([cat, off, n]) =>
-    crearReservaDemo({ cat, fecha: dateISO(isoFromOffset(off)), turno: "manana", nLugares: n, especie: pejerrey, estadoReserva: "confirmada", titular: uPescador })
-  );
-
+  // Carlos Romero: algunas salidas en estos meses, la de hoy y una próxima.
+  [[-152, laVictoria, "manana", 2], [-117, donJuan, "tarde", 1], [-83, elPato, "manana", 3], [-55, donPescador, "manana", 1],
+   [-30, donJuan, "manana", 2], [-11, laVictoria, "tarde", 1]].forEach(([off, cat, turno, n]) =>
+    crearReservaDemo({ cat, fecha: fechaDe(off), turno, nLugares: n, especie: pick(especiePesos), estadoReserva: "completada", titular: uPescador }));
+  const salidaDeHoy = crearReservaDemo({ cat: donJuan, fecha: fechaDe(0), turno: "manana", nLugares: 2, especie: pejerrey, estadoReserva: "confirmada", titular: uPescador });
+  crearReservaDemo({ cat: elPato, fecha: fechaDe(4), turno: "tarde", nLugares: 1, especie: especies[1], estadoReserva: "confirmada", titular: uPescador });
 
   // El dueño también sale a pescar como pasajero en otras embarcaciones.
-  const laVictoria = catamaranes.find((c) => c.nombre === "La Victoria");
-  const donPescador = catamaranes.find((c) => c.nombre === "Don Pescador");
-  crearReservaDemo({ cat: donPescador, fecha: dateISO(isoFromOffset(-12)), turno: "manana", nLugares: 1, especie: pejerrey, estadoReserva: "completada", titular: uDueno });
-  crearReservaDemo({ cat: laVictoria, fecha: dateISO(isoFromOffset(5)), turno: "tarde", nLugares: 2, especie: pejerrey, estadoReserva: "confirmada", titular: uDueno });
+  crearReservaDemo({ cat: donPescador, fecha: fechaDe(-12), turno: "manana", nLugares: 1, especie: pejerrey, estadoReserva: "completada", titular: uDueno });
+  crearReservaDemo({ cat: laVictoria, fecha: fechaDe(5), turno: "tarde", nLugares: 2, especie: pejerrey, estadoReserva: "confirmada", titular: uDueno });
 
-  /* --- Gastos del dueño (finanzas): combustible, mantenimiento, personal… --- */
-  const gastos = [
-    [-2, donJuan, "combustible", "Nafta para la semana", 68000], [-4, elPato, "combustible", "Nafta", 41000],
-    [-6, null, "personal", "Sueldo del marinero (quincena)", 150000], [-9, donJuan, "mantenimiento", "Cambio de aceite y filtros", 54000],
-    [-15, null, "amarre", "Amarre en el muelle", 35000], [-20, elPato, "mantenimiento", "Reparación de la bomba de achique", 47000],
-    [-36, donJuan, "combustible", "Nafta", 72000], [-38, null, "personal", "Sueldo del marinero", 300000],
-    [-41, null, "seguro", "Seguro de responsabilidad civil", 95000], [-45, elPato, "combustible", "Nafta", 38000],
-    [-52, null, "impuestos", "Renovación de la habilitación", 60000], [-66, donJuan, "mantenimiento", "Pintura del casco", 180000],
-    [-70, null, "personal", "Sueldo del marinero", 300000], [-75, elPato, "combustible", "Nafta", 36000],
-  ].map(([off, cat, categoria, descripcion, monto]) => ({
-    id: uid(), id_propietario: uDueno.id, id_catamaran: cat?.id || null, fecha: dateISO(isoFromOffset(off)),
-    categoria, descripcion, monto, created_at: isoFromOffset(off).toISOString(),
-  }));
+  // Salidas de hoy y de los próximos días con varios pasajeros (lista de embarque,
+  // ocupación del día y próximas salidas del dueño).
+  [[donJuan, 0, "manana", [3, 2, 1]], [elPato, 0, "tarde", [2, 2, 3]], [laVictoria, 0, "manana", [4, 2]], [donPescador, 0, "tarde", [2]],
+   [donJuan, 1, "manana", [2, 2]], [elPato, 2, "manana", [3]], [donJuan, 3, "tarde", [4, 1]]].forEach(([cat, off, turno, grupos]) =>
+    grupos.forEach((n) => crearReservaDemo({ cat, fecha: fechaDe(off), turno, nLugares: n, especie: pick(especiePesos), estadoReserva: "confirmada", titular: pick(publicoActivo) })));
 
-  /* --- Notificaciones del pescador --- */
-  const ultReservas = reservas.filter((r) => r.id_usuario === uPescador.id && r.estado !== "cancelada").slice(-3).reverse();
-  ultReservas.forEach((r, i) => {
-    // La confirmación llega al reservar (nunca en el futuro).
-    const enviada = new Date(Math.min(Date.now() - (i + 1) * 3600000, new Date(r.fecha + "T10:06:00").getTime()));
-    notificaciones.push({ id: uid(), id_usuario: uPescador.id, tipo: "reserva", titulo: "Reserva confirmada", mensaje: `Tu reserva del ${r.fecha.split("-").reverse().join("/")} fue confirmada.`, leida: i > 0, created_at: enviada.toISOString() });
+  // Actividad de los últimos meses y reservas de los próximos días: más los fines
+  // de semana y en las vacaciones de invierno y de verano.
+  const DIAS_HISTORIA = 165;
+  const FACTOR_MES = [1.3, 1.25, 1.0, 0.9, 0.8, 0.8, 1.25, 0.75, 0.85, 0.95, 1.1, 1.3];
+  for (let off = -DIAS_HISTORIA; off <= 10; off++) {
+    const dia = isoFromOffset(off);
+    const finde = dia.getDay() === 0 || dia.getDay() === 6;
+    const esperado = (finde ? 4.2 : 1.4) * FACTOR_MES[dia.getMonth()] * (off > 0 ? 0.5 : 1);
+    const cantidad = Math.max(0, Math.round(esperado * (0.55 + rnd() * 0.9)));
+    const titulares = off < -60 ? publico : publicoActivo;
+    for (let k = 0; k < cantidad; k++) {
+      const estadoReserva = rnd() < 0.04 ? "cancelada" : off < 0 ? "completada" : "confirmada";
+      crearReservaDemo({ cat: catamaranAl(), fecha: dateISO(dia), turno: rnd() < 0.6 ? "manana" : "tarde", nLugares: lugaresAl(), especie: pick(especiePesos), estadoReserva, titular: pick(titulares) });
+    }
+  }
+
+  // Números correlativos en el orden en que se emitieron, como los asigna la base.
+  reservas.slice().sort((a, b) => (a.created_at < b.created_at ? -1 : 1)).forEach((r, i) => { r.numero = numeroReserva(1001 + i); });
+  permisos.slice().sort((a, b) => (a.fecha_emision < b.fecha_emision ? -1 : 1)).forEach((p, i) => {
+    p.numero = "PCC-" + String(215 + i).padStart(6, "0");
+    p.codigo_qr = `${p.numero}|${soloDigitosDni(p.titular_dni)}|${p.codigo_qr.split("|").pop()}`;
   });
-  notificaciones.push({ id: uid(), id_usuario: uPescador.id, tipo: "recordatorio", titulo: "Recordatorio de salida", mensaje: "Recordá presentar tu permiso digital al embarcar.", leida: false, created_at: isoFromOffset(-1, 9).toISOString() });
+
+  /* --- Gastos del dueño (finanzas) en los últimos seis meses: sueldo y amarre
+   *     todos los meses, combustible de cada catamarán y algunos extraordinarios. --- */
+  const gastos = [];
+  const hoy0 = new Date(); hoy0.setHours(12, 0, 0, 0);
+  const MENSUALES = [
+    [5, null, "personal", "Sueldo del marinero", 250000], [10, null, "amarre", "Amarre en el muelle", 30000],
+    [3, donJuan, "combustible", "Nafta", 56000], [14, donJuan, "combustible", "Nafta", 52000], [24, donJuan, "combustible", "Nafta", 58000],
+    [8, elPato, "combustible", "Nafta", 35000], [21, elPato, "combustible", "Nafta", 37000],
+  ];
+  const EXTRAS = [ // [meses atrás, día, catamarán, categoría, descripción, monto]
+    [5, 18, donJuan, "mantenimiento", "Pintura del casco", 180000], [4, 12, null, "seguro", "Seguro de responsabilidad civil", 95000],
+    [3, 20, elPato, "mantenimiento", "Reparación de la bomba de achique", 47000], [2, 15, null, "impuestos", "Renovación de la habilitación", 60000],
+    [1, 9, donJuan, "mantenimiento", "Cambio de aceite y filtros", 54000], [0, 2, elPato, "mantenimiento", "Service del motor fuera de borda", 85000],
+    [0, 6, null, "otros", "Chalecos salvavidas nuevos", 72000],
+  ];
+  const agregarGasto = (fecha, cat, categoria, descripcion, monto) => {
+    if (fecha.getTime() > Date.now()) return;
+    gastos.push({ id: uid(), id_propietario: uDueno.id, id_catamaran: cat?.id || null, fecha: dateISO(fecha), categoria, descripcion, monto, created_at: fecha.toISOString() });
+  };
+  for (let m = 5; m >= 0; m--) {
+    const dia = (d) => new Date(hoy0.getFullYear(), hoy0.getMonth() - m, d, 12);
+    MENSUALES.forEach(([d, cat, categoria, descripcion, monto]) =>
+      agregarGasto(dia(d), cat, categoria, descripcion, categoria === "combustible" ? Math.round(monto * (0.9 + rnd() * 0.2) / 500) * 500 : monto));
+    EXTRAS.filter((x) => x[0] === m).forEach(([, d, cat, categoria, descripcion, monto]) => agregarGasto(dia(d), cat, categoria, descripcion, monto));
+  }
+
+  /* --- Notificaciones del pescador: las confirmaciones de sus últimas reservas
+   *     y el recordatorio de la salida de hoy (el de la tarea de las 8:00). --- */
+  reservas.filter((r) => r.id_usuario === uPescador.id && r.estado !== "cancelada").slice(-3).forEach((r, i, lista) => {
+    notificaciones.push({ id: uid(), id_usuario: uPescador.id, id_reserva: r.id, tipo: "reserva", titulo: "Reserva confirmada",
+      mensaje: `Tu reserva ${r.numero} para el ${r.fecha.split("-").reverse().join("/")} fue confirmada.`,
+      leida: i < lista.length - 1, created_at: new Date(new Date(r.created_at).getTime() + 60e3).toISOString() });
+  });
+  if (salidaDeHoy) {
+    const ocho = new Date(); ocho.setHours(8, 0, 0, 0);
+    notificaciones.push({ id: uid(), id_usuario: uPescador.id, id_reserva: salidaDeHoy.id, tipo: "recordatorio", titulo: "Recordatorio de salida",
+      mensaje: `Tu salida en ${donJuan.nombre} es hoy (${salidaDeHoy.fecha.split("-").reverse().join("/")}), turno mañana. Recordá presentar tu permiso digital al embarcar.`,
+      leida: false, created_at: new Date(Math.min(ocho.getTime(), Date.now() - 5 * 60e3)).toISOString() });
+  }
+
+  /* --- Avisos que publicó el municipio (llegan a la campanita de cada destinatario) --- */
+  const avisos = [];
+  [[-40, "todos", "Un permiso por pasajero", "Para embarcar, cada pasajero necesita su permiso de pesca: el digital de PescaCorral, por especie, o su licencia provincial."],
+   [-16, "todos", "Horario del muelle en diciembre", "Durante diciembre el muelle de embarque abre de 7 a 20. Presentate 20 minutos antes de la salida."],
+   [-3, "dueno", "Lista de embarque", "Antes de cada salida, descargá o imprimí la lista de embarque y controlá el permiso de cada pasajero."],
+  ].forEach(([off, destino, titulo, mensaje]) => {
+    const cuando = isoFromOffset(off, 10);
+    const dest = usuarios.filter((u) => u.activo !== false && (u.rol === "pescador" || u.rol === "dueno") && (destino === "todos" || u.rol === destino) && u.created_at <= cuando.toISOString());
+    dest.forEach((u) => notificaciones.push({ id: uid(), id_usuario: u.id, tipo: "aviso", titulo, mensaje, leida: off < -7, created_at: cuando.toISOString() }));
+    avisos.unshift({ id: uid(), titulo, mensaje, destino, id_destinatario: null, destinatarios: dest.length, publicado_por: uMuni.id, created_at: cuando.toISOString() });
+  });
 
   /* --- Alertas de fauna (HU-015): las que el disparador habría registrado con los
-   *     permisos sembrados, al llegar al 80 % del umbral mensual de cada especie
-   *     (los umbrales de la demo están a la escala de sus datos). --- */
+   *     permisos sembrados, al llegar al 80 % del umbral mensual de cada especie. --- */
   const alertas = [];
   const porMes = new Map();
   permisos.filter((p) => p.estado !== "anulado").sort((a, b) => (a.fecha_emision < b.fecha_emision ? -1 : 1)).forEach((p) => {
@@ -417,10 +497,28 @@ function seedDemo() {
       alertas.push({ id: uid(), id_especie, periodo, permisos_emitidos: cant, umbral: esp.umbral_permisos, estado: "activa", created_at: p.fecha_emision });
       notificaciones.push({ id: uid(), id_usuario: uMuni.id, tipo: "sistema", titulo: "Alerta de fauna",
         mensaje: `Los permisos de ${esp.nombre} del período ${periodo} llegaron a ${cant} sobre un umbral de ${esp.umbral_permisos}.`,
-        leida: false, created_at: p.fecha_emision });
+        leida: new Date(p.fecha_emision) < isoFromOffset(-10), created_at: p.fecha_emision });
     });
   });
-  DB = { __v: 11, usuarios, especies, catamaranes, lugares, reservas, reserva_lugar, pagos, permisos, notificaciones, alertas, gastos, reportes: [], seq, seqReserva, session: null };
+  DB = { __v: 12, sembrado: todayISO(), usuarios, especies, catamaranes, lugares, reservas, reserva_lugar, pagos, permisos, notificaciones, alertas, gastos, avisos, reportes: [], seq, seqReserva, session: null };
+
+  /* --- Reportes automáticos de los meses cerrados: los que la tarea programada
+   *     genera el día 1 con los datos del mes anterior. --- */
+  const inicio = isoFromOffset(-DIAS_HISTORIA);
+  for (let d = new Date(inicio.getFullYear(), inicio.getMonth() + 1, 1); ; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    const generado = new Date(d.getFullYear(), d.getMonth() + 1, 1, 0, 5);
+    if (generado.getTime() > Date.now()) break;
+    const periodo = dateISO(d).slice(0, 7);
+    const destinatario = DESTINATARIO();
+    const rep = {
+      id: uid(), tipo: "general", titulo: tituloReporte("general", periodo), fecha: dateISO(generado),
+      parametros: { periodo, origen: "automatico", destinatario }, destinatario, origen: "automatico", estado_envio: "enviado",
+      datos: datosReporte(periodo, generado), generado_por: null, created_at: generado.toISOString(),
+    };
+    DB.reportes.unshift(rep);
+    DB.notificaciones.push({ id: uid(), id_usuario: uMuni.id, tipo: "sistema", titulo: "Reporte recibido",
+      mensaje: `El sistema envió "${rep.titulo}" al ${destinatario}.`, leida: generado < isoFromOffset(-5), created_at: rep.created_at });
+  }
   saveDB(DB);
 }
 
@@ -572,7 +670,7 @@ export async function listarCuentasDemo() {
   await ready();
   if (MODE !== "demo") return [];
   return DB.usuarios
-    .filter((u) => u.activo !== false && !ROLES_PERSONAL.includes(u.rol))
+    .filter((u) => u.activo !== false && !ROLES_PERSONAL.includes(u.rol) && !u.email.endsWith("@example.com"))
     .map((u) => ({ email: u.email, nombre: u.nombre || "", apellido: u.apellido || "" }));
 }
 
@@ -1359,6 +1457,10 @@ export async function reservasPorDia({ from, to } = {}) {
     const { data, error } = await q;
     if (error) throw error; return data;
   }
+  return reservasPorDiaDemo(from, to);
+}
+
+function reservasPorDiaDemo(from, to) {
   const map = new Map();
   DB.reservas.filter((r) => r.estado === "confirmada" || r.estado === "completada")
     .filter((r) => (!from || r.fecha >= from) && (!to || r.fecha <= to))
@@ -1434,7 +1536,7 @@ const tituloReporte = (tipo, periodo) => ({
 
 /* Datos del período del reporte (no acumulados), como generar_reporte_municipal:
  * salidas e ingresos por fecha de la salida; permisos por fecha de emisión. */
-async function snapshotReporte(periodo) {
+function datosReporte(periodo, generadoEn = new Date()) {
   const desde = periodo + "-01", hasta = finDeMes(periodo);
   const reservas = DB.reservas.filter((r) => (r.estado === "confirmada" || r.estado === "completada") && r.fecha >= desde && r.fecha <= hasta);
   const permisos = DB.permisos.filter((p) => p.estado !== "anulado" && dateISO(new Date(p.fecha_emision)).slice(0, 7) === periodo);
@@ -1451,8 +1553,8 @@ async function snapshotReporte(periodo) {
     periodo: { desde, hasta },
     resumen: { reservas: reservas.length, ingresos: reservas.reduce((t, r) => t + r.monto_total, 0), permisos: permisos.length },
     permisos_por_especie, ocupacion_catamaranes,
-    reservas_por_dia: await reservasPorDia({ from: desde, to: hasta }),
-    generado_en: new Date().toISOString(),
+    reservas_por_dia: reservasPorDiaDemo(desde, hasta),
+    generado_en: generadoEn.toISOString(),
   };
 }
 
@@ -1466,7 +1568,7 @@ export async function enviarReporteMunicipio(tipo = "general", origen = "manual"
     return data;
   }
   const u = demoSessionUser();
-  const datos = await snapshotReporte(periodo);
+  const datos = datosReporte(periodo);
   const rep = {
     id: uid(), tipo, titulo: tituloReporte(tipo, periodo), fecha: todayISO(),
     parametros: { periodo, origen, destinatario }, destinatario, origen, estado_envio: "enviado",
@@ -2129,6 +2231,9 @@ export async function ingresarPresentacion({ usuario, clave } = {}) {
   if (!PRESENTACION) throw new Error("Disponible sólo en el modo presentación.");
   if (String(usuario || "").trim().toLowerCase() !== USUARIO_PRESENTACION || clave !== CLAVE_PRESENTACION)
     throw new Error("Usuario o contraseña incorrectos.");
+  // Los datos de ejemplo se arman alrededor del día en que se generan (salidas de
+  // hoy, permisos vigentes, meses anteriores): si son de otro día, se regeneran.
+  if (DB.sembrado !== todayISO()) { localStorage.removeItem(DEMO_KEY); DB = null; seedDemo(); }
   // Entra como pescador; si esa cuenta está desactivada, con el primer perfil disponible.
   const rol = Object.keys(PERSONAS_PRESENTACION).find((r) => { const u = cuentaPresentacion(r); return u && u.activo !== false; });
   if (!rol) throw new Error("No hay cuentas de ejemplo activas. Restablecé los datos de ejemplo.");

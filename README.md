@@ -245,6 +245,14 @@ En modo demo, **Continuar con Google** abre un selector con las cuentas del púb
 
 Desde **Perfil → Reiniciar datos de demo** se restauran los datos iniciales.
 
+Los datos de ejemplo se arman alrededor del día en que se generan:
+- **Hoy y los próximos días:** salidas con pasajeros y permisos vigentes.
+- **Seis meses de actividad:** unas 400 reservas y 750 permisos, con más movimiento los fines de semana y en las vacaciones.
+- **Cuentas:** unas veinte personas ficticias (correos `@example.com`, un dominio reservado que no recibe correo), una cuenta desactivada y otro dueño.
+- **Del municipio y del dueño:** los avisos del municipio, los reportes automáticos de los meses cerrados y los gastos del dueño.
+
+Las alertas de fauna salen de esos permisos, con la misma regla del 80 % del umbral mensual que la base (umbrales de ejemplo: Pejerrey 100, Bagre blanco 40, Bocacha 40 y Mojarras 40).
+
 ### Modo presentación
 
 `https://carlitox09.github.io/PescaCorral/Defensa` abre la aplicación publicada en modo demo, con los datos de ejemplo guardados en el navegador. No consulta Supabase ni da acceso a ninguna cuenta real. Se ingresa con el usuario `cromero` y la contraseña `CROMERO`.
@@ -263,7 +271,7 @@ Los datos son compartidos entre los perfiles, así que se ven los efectos cruzad
 - los avisos llegan a la campanita;
 - una cuenta desactivada desde Usuarios ya no puede entrar.
 
-El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. Los datos también se restablecen desde la pantalla de ingreso. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
+El botón de opciones de la barra restablece los datos de ejemplo o sale del modo presentación, y la pestaña vuelve a la aplicación real. Los datos también se restablecen desde la pantalla de ingreso, y se regeneran solos al entrar con `cromero` un día distinto del que se generaron, así siempre están al día. El modo dura mientras la pestaña esté abierta. Una vez cargado, funciona sin conexión.
 
 ### Introducción de la defensa
 
@@ -276,7 +284,7 @@ Manejo:
 - **Avanzar:** →, espacio, Enter o AvPág (también con un presentador inalámbrico).
 - **Retroceder:** ←, RePág o Retroceso.
 - **Otras teclas:** Inicio y Fin van a la primera y a la última; F pone pantalla completa.
-- **Barra de abajo:** Portada (vuelve a la primera diapositiva), anterior, siguiente, pantalla completa e "Ir al sistema". Se oculta sola si el mouse no se mueve.
+- **Barra de abajo:** Inicio (vuelve a la primera diapositiva), anterior, siguiente, pantalla completa e "Ir al sistema". Se oculta sola si el mouse no se mueve.
 - **Pasos:** algunos elementos aparecen de a uno, con cada avance.
 - **Dirección:** el número de diapositiva queda en la dirección (`#5`). Al volver de la demo o al recargar, la introducción sigue donde se dejó, con los pasos que ya se habían mostrado.
 - **PDF:** al imprimirla se puede guardar en PDF, una diapositiva por página.
