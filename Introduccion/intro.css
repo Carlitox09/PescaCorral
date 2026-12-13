@@ -16,6 +16,7 @@
   --grad-cta: linear-gradient(135deg, #E6AE4F 0%, #CC8622 100%);
   --paisaje: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 72' preserveAspectRatio='none'%3E%3Cpath d='M0 42 L38 22 L66 34 L104 10 L146 32 L186 18 L226 36 L268 14 L308 30 L350 20 L400 34 L400 72 L0 72Z' fill='white' fill-opacity='.08'/%3E%3Cpath d='M0 54 L48 40 L88 49 L138 34 L188 49 L238 38 L288 51 L338 40 L400 50 L400 72 L0 72Z' fill='white' fill-opacity='.09'/%3E%3Crect x='0' y='46' width='400' height='4.5' fill='white' fill-opacity='.28'/%3E%3Cg fill='white' fill-opacity='.2'%3E%3Crect x='56' y='50' width='7' height='22'/%3E%3Crect x='156' y='50' width='7' height='22'/%3E%3Crect x='256' y='50' width='7' height='22'/%3E%3Crect x='340' y='50' width='7' height='22'/%3E%3C/g%3E%3C/svg%3E");
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
   --guarda: linear-gradient(var(--negro) 0 60%, var(--ocre-500) 60% 100%);
 }
 
@@ -196,30 +197,80 @@ a { color: inherit; }
 .nodo--municipio .nodo__n { background: var(--agua-700); }
 .nodo--municipio .tarjeta__ic { background: var(--agua-100); color: var(--agua-700); }
 
-/* ------------------------------ Arquitectura ----------------------------- */
-.arquitectura { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: stretch; }
-.capa { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--granate-600); border-radius: 20px; padding: 22px 24px; box-shadow: 0 10px 24px rgba(59,13,20,.07); }
-.capa--datos { border-top-color: var(--verde-700); }
-.capa__cab { display: flex; align-items: center; gap: 14px; }
-.capa__cab .tarjeta__ic { margin: 0; width: 52px; height: 52px; }
-.capa--datos .capa__cab .tarjeta__ic { background: #E1F1E7; color: var(--verde-700); }
-.capa h3 { font-size: 23px; font-weight: 800; color: var(--granate-900); line-height: 1.2; }
-.capa p { font-size: 19px; color: var(--text-2); margin-top: 12px; line-height: 1.42; }
-.capa p b { color: var(--text); }
-.capa .capa__nota { font-size: 17px; color: var(--muted); margin-top: 8px; }
-.conector { display: grid; place-items: center; color: var(--ocre-500); }
-.conector .ic { width: 40px; height: 40px; stroke-width: 2.6; }
-.tecnologias { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; margin-top: 26px; }
-.tec { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 8px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
-.tec svg { width: 44px; height: 44px; }
-.tec span { font-size: 15px; font-weight: 800; color: var(--text-2); line-height: 1.2; }
+/* -------------------- Código: archivos y fragmentos ---------------------- */
+.archivos code, .donde { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--granate-800); }
+.codigo { margin: 14px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--negro); color: #F3E6DF; font-family: var(--mono); font-size: 14px; line-height: 1.55; white-space: pre; overflow: hidden; }
+.codigo .c { color: #BFA9A1; }
+.codigo .f { color: #8FD0E6; }
+.codigo .k { color: var(--ocre-400); }
 
-/* ------------------------------- Seguridad ------------------------------- */
-.capas { gap: 18px; margin-top: 0; }
-.capas .tarjeta { padding: 20px 20px 22px; }
-.capas .tarjeta__ic { width: 50px; height: 50px; margin-bottom: 12px; }
-.capas .tarjeta h3 { font-size: 21px; }
-.capas .tarjeta p { font-size: 17.5px; line-height: 1.38; margin-top: 8px; }
+/* ------------------------------ Arquitectura ----------------------------- */
+.bajada--chica { font-size: 20px; margin-top: 8px; max-width: 1100px; }
+.tres-capas { display: grid; grid-template-columns: 1fr 72px 1fr 72px 1fr; align-items: stretch; margin-top: 14px; }
+.capa3 { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--granate-600); border-radius: 20px; padding: 16px 20px 14px; box-shadow: 0 10px 24px rgba(59,13,20,.07); }
+.capa3--logica { border-top-color: var(--agua-500); }
+.capa3--datos { border-top-color: var(--verde-700); }
+.capa3__cab { display: flex; align-items: center; gap: 12px; }
+.capa3__cab .tarjeta__ic { margin: 0; width: 50px; height: 50px; }
+.capa3--logica .capa3__cab .tarjeta__ic { background: var(--agua-100); color: var(--agua-700); }
+.capa3--datos .capa3__cab .tarjeta__ic { background: #E1F1E7; color: var(--verde-700); }
+.capa3 h3 { font-size: 24px; font-weight: 800; color: var(--granate-900); line-height: 1.1; }
+.capa3__donde { display: block; font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.capa3 p { font-size: 16.5px; color: var(--text-2); margin-top: 12px; line-height: 1.4; }
+.tecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.tec { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 4px 6px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; font-weight: 800; color: var(--text-2); }
+.tec svg { width: 22px; height: 22px; flex: none; }
+.archivos { list-style: none; padding: 10px 0 0; margin-top: auto; display: grid; gap: 4px; border-top: 1px dashed #DCCFC2; }
+.archivos li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; font-size: 14.5px; color: var(--text-2); line-height: 1.3; }
+.enlace { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--ocre-500); }
+.enlace .ic { width: 38px; height: 38px; stroke-width: 2.6; margin-bottom: 2px; }
+.enlace span { font-size: 13px; font-weight: 800; letter-spacing: .3px; color: var(--text-2); }
+.nota-oscura { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 22px; border-radius: 16px; background: var(--granate-900); color: #F6E7E0; font-size: 18.5px; line-height: 1.35; box-shadow: 0 14px 30px rgba(59,13,20,.18); }
+.nota-oscura .ic { width: 30px; height: 30px; color: var(--ocre-400); }
+
+/* ------------------------- Del diseño al código --------------------------- */
+.cadena { display: grid; grid-template-columns: 1fr 50px 1fr 50px 1.12fr; align-items: stretch; }
+.eslabon { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px 16px; box-shadow: 0 10px 24px rgba(59,13,20,.07); }
+.eslabon__cab { display: flex; align-items: center; gap: 12px; }
+.eslabon__n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--granate-700); color: #fff; font-weight: 800; font-size: 18px; }
+.eslabon h3 { font-size: 22px; font-weight: 800; color: var(--granate-900); line-height: 1.1; }
+.eslabon__sub { display: block; font-size: 14.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+.eslabon__pie { font-size: 16px; color: var(--text-2); margin-top: auto; padding-top: 12px; line-height: 1.38; }
+.uml { align-self: center; width: 100%; max-width: 268px; margin: 14px 0 0; border: 2px solid var(--granate-700); border-radius: 10px; overflow: hidden; background: #fff; font-size: 15px; color: var(--text-2); }
+.uml__nombre { display: block; padding: 6px 10px; background: var(--granate-700); color: #fff; text-align: center; font-weight: 800; font-size: 16px; letter-spacing: .3px; }
+.uml ul { list-style: none; padding: 7px 14px; display: grid; gap: 1px; }
+.uml ul + ul { border-top: 1.5px solid #E7CFCB; }
+.uml--tabla li { position: relative; padding-left: 32px; }
+.uml--tabla i { position: absolute; left: 0; top: 2px; font-style: normal; font-size: 12px; font-weight: 800; color: var(--granate-700); }
+.uml--tabla i.fk { color: var(--ocre-600); }
+.flecha { display: grid; place-items: center; color: var(--ocre-500); }
+.flecha .ic { width: 34px; height: 34px; stroke-width: 2.6; }
+.respuesta { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-top: 18px; padding: 16px 26px; border-radius: 18px; background: var(--granate-900); color: #fff; box-shadow: 0 18px 40px rgba(59,13,20,.2); }
+.respuesta b { font-size: 24px; font-weight: 800; color: var(--ocre-400); white-space: nowrap; }
+.respuesta p { font-size: 18px; color: #F6E7E0; line-height: 1.42; padding-left: 24px; border-left: 2px solid #ffffff2e; }
+
+/* ------------------------- Seguridad y pruebas --------------------------- */
+.defensas { gap: 18px; margin-top: 0; }
+.defensas .tarjeta { display: flex; flex-direction: column; padding: 18px 18px 14px; }
+.tarjeta__cab { display: flex; align-items: center; gap: 12px; }
+.defensas .tarjeta__ic { width: 46px; height: 46px; margin: 0; border-radius: 14px; }
+.defensas .tarjeta__ic .ic { width: 26px; height: 26px; }
+.defensas .tarjeta h3 { font-size: 20.5px; line-height: 1.15; }
+.tarjeta__sub { display: block; font-size: 14.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.defensas .tarjeta p { font-size: 16.5px; line-height: 1.38; margin-top: 12px; }
+.donde { display: block; margin-top: auto; padding-top: 10px; font-size: 13.5px; }
+.politica { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-top: 18px; padding: 16px 24px; border-radius: 18px; background: var(--negro); color: #F6E7E0; box-shadow: 0 18px 40px rgba(29,21,23,.22); }
+.codigo--politica { margin: 0; padding: 0; background: none; font-size: 14.5px; }
+.marca, .politica__casos li::before { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ocre-500); color: var(--negro); font-family: var(--font); font-size: 12.5px; font-weight: 800; line-height: 1; }
+.marca { margin-left: 12px; vertical-align: 1px; }
+.politica__texto { padding-left: 26px; border-left: 2px solid #ffffff2e; }
+.politica__texto b { display: block; font-size: 21px; color: var(--ocre-400); }
+.politica__donde { display: block; font-family: var(--mono); font-size: 13.5px; color: #BFA9A1; margin-top: 2px; }
+.politica__texto p { font-size: 16.5px; line-height: 1.42; margin-top: 6px; color: #F1D9CF; }
+.politica__texto code { font-family: var(--mono); font-size: 15px; color: #8FD0E6; }
+.politica__casos { list-style: none; padding: 0; margin-top: 8px; display: grid; gap: 5px; counter-reset: caso; }
+.politica__casos li { counter-increment: caso; display: flex; align-items: center; gap: 10px; font-size: 16.5px; color: #F6E7E0; }
+.politica__casos li::before { content: counter(caso); flex: none; }
 .pruebas { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; gap: 22px; margin-top: 22px; padding: 18px 26px; border-radius: 20px; background: var(--granate-900); color: #fff; box-shadow: 0 18px 40px rgba(59,13,20,.2); }
 .pruebas__dato b { display: block; font-size: 34px; font-weight: 800; line-height: 1.05; color: #F3B7AE; white-space: nowrap; }
 .pruebas__dato--ok b { color: var(--ocre-400); }

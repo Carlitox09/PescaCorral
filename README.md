@@ -275,8 +275,9 @@ El botón de opciones de la barra restablece los datos de ejemplo o sale del mod
 
 ### Introducción de la defensa
 
-El botón **Introducción** de la barra, antes de Pescador, abre `Introduccion/`: 15 diapositivas en un lienzo de 16:9 que se adapta a la pantalla.
-- **Contenido:** el tamaño del Cabra Corral comparado con el del San Roque, la actividad, los actores, los problemas, el relevamiento, el objetivo, la propuesta, cómo funciona, cómo está construido (con los logos de las tecnologías) y la seguridad (las cuatro capas y las pruebas).
+El botón **Introducción** de la barra, antes de Pescador, abre `Introduccion/`: 17 diapositivas en un lienzo de 16:9 que se adapta a la pantalla.
+- **Contenido:** el tamaño del Cabra Corral comparado con el del San Roque, la actividad, los actores, los problemas, el relevamiento, el objetivo, la propuesta y cómo funciona.
+- **Parte técnica:** la arquitectura cliente-servidor en tres capas (con los logos de las tecnologías y los archivos de cada capa), el paso del diseño orientado a objetos al código, la seguridad (con una política de la base tal como está en `database/schema.sql`) y las pruebas realizadas.
 - **Demo:** "Ir al sistema" vuelve a la app con el perfil que estaba.
 - **Cierre:** después de la demo vienen las conclusiones, las limitaciones y "Gracias", con un QR para probar la app.
 
