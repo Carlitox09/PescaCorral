@@ -347,52 +347,7 @@
         <p class="fuente">Fuente: diagrama de arquitectura de la tesis (Figura 18). Logos: Simple Icons (CC0); cada marca pertenece a su dueño.</p>
       </section>
 
-      <!-- 12 · Del diseño al código (¿POO?) -->
-      <section class="slide" data-titulo="Del diseño orientado a objetos al código">
-        <p class="kicker a">El paradigma</p>
-        <h2 class="titulo a" style="--d:100ms">Del diseño orientado a objetos al código</h2>
-        <div class="centrar">
-          <div class="cadena">
-            <div class="eslabon a" style="--d:250ms">
-              <div class="eslabon__cab"><span class="eslabon__n">1</span><div><h3>Diseño</h3><span class="eslabon__sub">Diagrama de clases UML (Figura 3)</span></div></div>
-              <div class="uml" role="img" aria-label="Clase Reserva: atributos número, fecha, turno, estado y monto total; operaciones crearReservaCompleta y anular">
-                <b class="uml__nombre">Reserva</b>
-                <ul><li>- numero: String</li><li>- fecha: Date</li><li>- turno: String</li><li>- estado: String</li><li>- montoTotal: Decimal</li></ul>
-                <ul><li>+ crearReservaCompleta()</li><li>+ anular()</li></ul>
-              </div>
-              <p class="eslabon__pie">13 clases y sus relaciones.</p>
-            </div>
-            <div class="flecha" data-paso="1" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
-            <div class="eslabon" data-paso="1">
-              <div class="eslabon__cab"><span class="eslabon__n">2</span><div><h3>Datos</h3><span class="eslabon__sub">Entidad-relación (Figura 4)</span></div></div>
-              <div class="uml uml--tabla" role="img" aria-label="Tabla reserva: clave primaria id, claves foráneas id_usuario e id_catamaran, y las columnas fecha, turno, estado y monto_total">
-                <b class="uml__nombre">RESERVA</b>
-                <ul><li><i>PK</i>id</li><li><i class="fk">FK</i>id_usuario</li><li><i class="fk">FK</i>id_catamaran</li><li>fecha</li><li>turno</li><li>estado</li><li>monto_total</li></ul>
-              </div>
-              <p class="eslabon__pie">16 tablas con claves foráneas.</p>
-            </div>
-            <div class="flecha" data-paso="2" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
-            <div class="eslabon eslabon--codigo" data-paso="2">
-              <div class="eslabon__cab"><span class="eslabon__n">3</span><div><h3>Código</h3><span class="eslabon__sub">Funciones, sin clases</span></div></div>
-<pre class="codigo"><span class="c">-- database/schema.sql (PL/pgSQL)</span>
-<span class="f">crear_reserva_completa</span>(...)
-<span class="f">anular_reserva</span>(p_id_reserva)
-
-<span class="c">// js/data.js (JavaScript)</span>
-<span class="f">crearReserva</span>({ catamaranId, ... })
-<span class="f">anularReserva</span>(reservaId)</pre>
-              <p class="eslabon__pie">La función de la base valida y guarda; la de JavaScript la llama.</p>
-            </div>
-          </div>
-          <div class="respuesta" data-paso="3">
-            <b>¿Se aplicó POO?</b>
-            <p>En el análisis y el diseño, sí. En el código no se definieron clases: cada clase se implementó como tabla y sus operaciones como funciones, en la base (PL/pgSQL) y en módulos de JavaScript. Así, las reglas quedan en la base, donde nadie puede saltearlas.</p>
-          </div>
-        </div>
-        <p class="fuente">Fuente: Figuras 3 y 4 y Tabla 1 (modelado orientado a objetos) de la tesis; database/schema.sql y js/data.js.</p>
-      </section>
-
-      <!-- 13 · Seguridad -->
+      <!-- 12 · Seguridad -->
       <section class="slide" data-titulo="Seguridad">
         <p class="kicker a">Cómo se protegen los datos</p>
         <h2 class="titulo a" style="--d:100ms">Seguridad</h2>
@@ -434,7 +389,7 @@
         <p class="fuente">Fuente: sección Seguridad de la tesis; database/schema.sql.</p>
       </section>
 
-      <!-- 14 · Pruebas -->
+      <!-- 13 · Pruebas -->
       <section class="slide" data-titulo="Pruebas realizadas">
         <p class="kicker a">Cómo se verificó</p>
         <h2 class="titulo a" style="--d:100ms">Pruebas realizadas</h2>
@@ -467,7 +422,7 @@
         <p class="fuente">Fuente: Tablas 27 y 28 y sección Seguridad de la tesis; scripts de la carpeta database.</p>
       </section>
 
-      <!-- 15 · Conclusiones -->
+      <!-- 14 · Conclusiones -->
       <section class="slide" data-titulo="Conclusiones">
         <p class="kicker a">Cierre</p>
         <h2 class="titulo a" style="--d:100ms">Conclusiones</h2>
@@ -486,7 +441,7 @@
         <p class="fuente">Fuente: conclusiones de la tesis.</p>
       </section>
 
-      <!-- 16 · Limitaciones y próximos pasos -->
+      <!-- 15 · Limitaciones y próximos pasos -->
       <section class="slide" data-titulo="Limitaciones y próximos pasos">
         <p class="kicker a">Cierre</p>
         <h2 class="titulo a" style="--d:100ms">Limitaciones y próximos pasos</h2>
@@ -512,7 +467,7 @@
         <p class="fuente">Fuente: conclusiones de la tesis.</p>
       </section>
 
-      <!-- 17 · Gracias -->
+      <!-- 16 · Gracias -->
       <section class="slide slide--oscura gracias" data-titulo="Gracias">
         <svg class="portada__logo a" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark"></use></svg>
         <h2 class="gracias__titulo a" style="--d:150ms">¡Gracias!</h2>
@@ -532,7 +487,7 @@
   <nav class="controles" aria-label="Controles de la presentación">
     <button type="button" id="btn-inicio" aria-label="Volver al inicio de la presentación"><svg class="ic"><use href="#i-first"/></svg><span class="ctl-txt">Inicio</span></button>
     <button type="button" id="btn-anterior" aria-label="Anterior"><svg class="ic"><use href="#i-chevron-left"/></svg></button>
-    <span class="contador" id="contador" aria-hidden="true">1 / 17</span>
+    <span class="contador" id="contador" aria-hidden="true">1 / 16</span>
     <button type="button" id="btn-siguiente" aria-label="Siguiente"><svg class="ic"><use href="#i-chevron-right"/></svg></button>
     <button type="button" id="btn-completa" aria-label="Pantalla completa (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
     <a class="ir" href="../#/home" data-ir-sistema>Ir al sistema <svg class="ic"><use href="#i-arrow"/></svg></a>
