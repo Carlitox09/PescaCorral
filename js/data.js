@@ -268,7 +268,7 @@ function seedDemo() {
    *     con el precio de cada una en el permiso y su cupo y medida mínima. Los
    *     umbrales mensuales están a la escala de los datos de ejemplo. --- */
   const especies = [
-    { id: uid(), nombre: "Pejerrey", nombre_cientifico: "Odontesthes bonariensis", precio_permiso: 2000, activa: true, umbral_permisos: 100, descripcion: "Cupo: 20 por pescador y excursión. Medida mínima: 21 cm." },
+    { id: uid(), nombre: "Pejerrey", nombre_cientifico: "Odontesthes bonariensis", precio_permiso: 3000, activa: true, umbral_permisos: 100, descripcion: "Cupo: 20 por pescador y excursión. Medida mínima: 21 cm." },
     { id: uid(), nombre: "Bagre blanco", nombre_cientifico: "Pimelodus albicans", precio_permiso: 1500, activa: true, umbral_permisos: 40, descripcion: "También llamado moncholo. Cupo: 5 por pescador y excursión. Medida mínima: 35 cm." },
     { id: uid(), nombre: "Bocacha", nombre_cientifico: "Oligosarcus jenynsii y O. bolivianus", precio_permiso: 1000, activa: true, umbral_permisos: 40, descripcion: "Cupo: 10 por pescador y excursión. Sin medida mínima." },
     { id: uid(), nombre: "Mojarras", nombre_cientifico: "Astyanax sp. y Bryconamericus sp.", precio_permiso: 1000, activa: true, umbral_permisos: 40, descripcion: "Cupo: 15 por pescador y excursión. Sin medida mínima." },
