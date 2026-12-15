@@ -168,15 +168,6 @@ a { color: inherit; }
 .cita::before { content: "«"; position: absolute; left: 22px; top: 6px; font-size: 76px; font-style: normal; color: var(--ocre-400); line-height: 1; }
 .cita small { display: block; margin-top: 10px; font-size: 17px; font-style: normal; color: #F1D9CF; }
 
-/* ------------------------------- Objetivos ------------------------------- */
-.objetivo-general { margin-top: 24px; padding: 22px 26px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--ocre-500); font-size: 22px; color: var(--text); line-height: 1.42; }
-.objetivo-general b { color: var(--granate-800); }
-.objetivos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 22px; }
-.objetivo { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px; }
-.objetivo .tarjeta__ic { width: 50px; height: 50px; margin-bottom: 12px; }
-.objetivo b { display: block; font-size: 19px; color: var(--granate-900); line-height: 1.25; }
-.objetivo span { display: block; font-size: 16px; color: var(--text-2); margin-top: 6px; line-height: 1.35; }
-
 /* ------------------------------- Propuesta ------------------------------- */
 .propuesta { font-size: 27px; line-height: 1.4; color: var(--text); margin-top: 22px; max-width: 1110px; }
 .propuesta b { color: var(--granate-800); }
